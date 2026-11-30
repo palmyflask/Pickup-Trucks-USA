@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Pickup Trucks USA — Every Brand &amp; Truck Sold in America</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <img class="bg" src="images/image-01.jpg" alt="Lifted black Ford Super Duty pickup truck driving on a highway at sunset" />
+  <div class="shade"></div>
+  <div class="wrap hero-inner">
+    <div class="flag" aria-hidden="true"><span style="background:#b31942"></span><span style="background:#fff"></span><span style="background:#0a3161"></span></div>
+    <h1>Pickup Trucks <em>USA</em></h1>
+    <p class="lede">Every pickup truck brand sold in the United States — from compact runabouts to heavy-duty diesels and electric trucks — with the full model lineup, size classes, and max towing for each truck.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>11</b><span>Truck brands</span></div>
+      <div class="hstat"><b>26</b><span>Trucks in the lineup</span></div>
+      <div class="hstat"><b>5</b><span>Size classes</span></div>
+      <div class="hstat"><b>40,000 lb</b><span>Top max towing</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap row">
+    <label class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="Search trucks &amp; brands — try “diesel”, “Raptor”, “electric”…" aria-label="Search trucks and brands" />
+    </label>
+    <div class="pills" id="classPills" role="group" aria-label="Filter by size class">
+      <button class="pill" data-class="all" aria-pressed="true">All trucks</button>
+      <button class="pill" data-class="Compact" aria-pressed="false">Compact</button>
+      <button class="pill" data-class="Midsize" aria-pressed="false">Midsize</button>
+      <button class="pill" data-class="Full-size" aria-pressed="false">Full-size</button>
+      <button class="pill" data-class="Heavy Duty" aria-pressed="false">Heavy Duty</button>
+      <button class="pill" data-class="Electric" aria-pressed="false">Electric</button>
+    </div>
+    <select class="sort" id="sort" aria-label="Sort trucks">
+      <option value="name">Sort: Name A–Z</option>
+      <option value="tow">Sort: Most towing</option>
+      <option value="payload">Sort: Most payload</option>
+    </select>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="brands">
+    <div class="sec-head"><h2><span class="bar">/</span> All Truck Brands in the USA</h2></div>
+    <p class="sec-sub">Eleven brands sell new pickup trucks in the United States today — the Detroit makers, Japanese and Korean brands built in American plants, and the new electric startups. (The Nissan Titan, discontinued after 2024, is included for reference.) Tap any brand to see only its trucks below.</p>
+    <div class="brands" id="brandGrid"></div>
+  </section>
+
+  <section id="lineup">
+    <div class="sec-head"><h2><span class="bar">/</span> The Full Lineup</h2><span id="count" style="color:var(--muted);font-weight:600"></span></div>
+    <p class="sec-sub">Max towing and payload are the highest factory ratings for recent model years and change with cab, bed, engine, and axle — always confirm the exact configuration with the manufacturer before you tow.</p>
+    <div class="grid" id="truckGrid"></div>
+    <div class="empty" id="emptyState" hidden>No trucks match that search. Try a brand name like “Ford”, a class like “midsize”, or clear the filters.</div>
+
+    <div class="tray" id="tray">
+      <div class="row">
+        <strong class="cond" style="font-size:1.2rem;text-transform:uppercase">Compare</strong>
+        <div class="slots" id="slots"></div>
+        <button id="openCmp" disabled>Compare trucks</button>
+        <button id="clearCmp" class="ghost">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="classes">
+    <div class="sec-head"><h2><span class="bar">/</span> Truck Size Classes, Explained</h2></div>
+    <p class="sec-sub">American pickups fall into five classes. Bigger usually means more towing and payload — and a bigger price and fuel bill.</p>
+    <div class="cols">
+      <div class="info"><div class="big">Compact</div><h3>City-friendly</h3><p>Car-based unibody trucks: the Ford Maverick and Hyundai Santa Cruz. Easy to park, great fuel economy, light towing for bikes, mulch, and small trailers.</p></div>
+      <div class="info"><div class="big">Midsize</div><h3>Trail-ready</h3><p>Tacoma, Colorado, Ranger, Gladiator. Body-on-frame toughness in a garage-friendly size — the sweet spot for off-roading and weekend towing.</p></div>
+      <div class="info"><div class="big">Full-size</div><h3>America's default</h3><p>F-150, Silverado 1500, Ram 1500, Tundra. The best-selling vehicles in the country, period — up to roughly 13,500 lb of towing with room for the whole crew.</p></div>
+      <div class="info"><div class="big">Heavy Duty</div><h3>Serious work</h3><p>2500/3500-series trucks with available diesel torque over 1,000 lb-ft. Built for fifth-wheel campers, equipment trailers, and commercial fleets.</p></div>
+      <div class="info"><div class="big">Electric</div><h3>The new wave</h3><p>Cybertruck, Rivian R1T, F-150 Lightning, Hummer EV, Silverado EV. Instant torque, frunks instead of engine bays, and power outlets that can run tools — or a house.</p></div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="sec-head"><h2><span class="bar">/</span> Buying Guide: Pick the Right Truck</h2></div>
+    <div class="cols" style="grid-template-columns:1fr;max-width:820px">
+      <ol class="steps">
+        <li><b>Start with what you'll tow or haul</b><span>Add the trailer's loaded weight plus everything in the bed and cab. Your truck's towing AND payload ratings both have to cover it — payload runs out first on most half-tons.</span></li>
+        <li><b>Choose the class, then the brand</b><span>Compact and midsize trucks handle most homeowners. Full-size is the do-everything choice. Go Heavy Duty only if you're regularly towing over about 12,000 lb.</span></li>
+        <li><b>Pick your power</b><span>Turbo gas engines are today's all-rounders, diesels rule long-distance heavy towing, hybrids add economy and onboard power, and electrics deliver huge torque with home charging.</span></li>
+        <li><b>Match the cab and bed to your life</b><span>Crew cabs carry adults in back; longer beds carry plywood flat. You usually can't max out both on the same truck — decide which matters more.</span></li>
+        <li><b>Check the door sticker, not the brochure</b><span>Every truck's real payload is printed on its driver-door label and varies by options. Verify it on the exact truck you're buying.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="sec-head"><h2><span class="bar">/</span> A Short History of the American Pickup</h2></div>
+    <div class="timeline" style="max-width:820px">
+      <div><b>1917 — The first factory pickups</b><p>Ford's Model TT and Chevrolet's early trucks turn the farm wagon into a factory-built work vehicle.</p></div>
+      <div><b>1948 — Ford F-Series is born</b><p>The F-1 launches the line that would become America's best-selling vehicle nameplate for over four decades straight.</p></div>
+      <div><b>1955 — Style arrives</b><p>Chevy's Cameo Carrier adds car-like styling and a V8 — the pickup starts becoming personal transportation, not just a tool.</p></div>
+      <div><b>1982 — The compact era</b><p>Chevy's S-10 and Ford's Ranger bring small, efficient pickups to American driveways and kick off the midsize class.</p></div>
+      <div><b>1994 — The Ram redesign</b><p>Dodge Ram's big-rig styling reshapes what a truck should look like and pushes every rival to go bolder.</p></div>
+      <div><b>2015 — Aluminum &amp; turbos</b><p>Ford's aluminum-bodied F-150 and EcoBoost engines reset expectations for weight, power, and fuel economy.</p></div>
+      <div><b>2019–Today — The electric wave</b><p>Rivian's R1T, Ford's F-150 Lightning, the Tesla Cybertruck, and GM's Hummer EV and Silverado EV take pickups electric.</p></div>
+    </div>
+  </section>
+
+  <section id="featured">
+    <div class="feature">
+      <div>
+        <h3>Featured: Gabe Farrell Productions</h3>
+        <p>Real-world truck builds, lifted diesels, and Super Duty action — follow the channel for the trucks on this page doing what they do best.</p>
+      </div>
+      <a class="btn" href="https://youtube.com/@gabefarrellproductions" target="_blank" rel="noopener">Watch on YouTube</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Pickup Trucks USA</strong> — a fan-made guide to every pickup brand and model sold in the United States. Towing and payload figures are maximum factory ratings for recent model years, vary by configuration, and are shown for comparison only — confirm specs with the manufacturer. Truck names and brand marks belong to their respective manufacturers. Nissan Titan ended production after the 2024 model year and is listed for reference.</p>
+  </div>
+</footer>
+
+<dialog id="cmpDialog" aria-label="Truck comparison">
+  <button class="x" id="closeCmp">Close ✕</button>
+  <h2 style="margin-bottom:14px"><span class="bar">/</span> Head to Head</h2>
+  <div id="cmpBody"></div>
+</dialog>
+
+<dialog id="imgDialog" aria-label="Truck photo">
+  <button class="x" id="closeImg">Close ✕</button>
+  <img class="big" id="bigImg" src="images/image-01.jpg" alt="Pickup truck photo" />
+  <p class="cap" id="imgCap"></p>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
