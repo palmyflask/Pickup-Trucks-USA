@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Truck Database — Pickup Trucks USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="wordmark" href="../index.html">Pickup Trucks <span>USA</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span class="bars" aria-hidden="true">☰</span> <span>Menu</span></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a class="nav-link" href="trucks.html">Trucks</a>
+      <a class="nav-link" href="manufacturers.html">Manufacturers</a>
+      <a class="nav-link" href="compare.html">Compare</a>
+      <a class="nav-link" href="customization.html">Customization</a>
+      <a class="nav-link" href="color-vault.html">Color Vault</a>
+      <a class="nav-link" href="videos.html">Videos</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="auth-link" id="authLink" href="login.html">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Home</a> / Trucks</div>
+    <h1>Truck Database</h1>
+    <p>Every pickup truck sold in the United States — search, filter by size class or brand, sort by towing or payload, and tap a truck name for its full details.</p>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="wrap row">
+    <label class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="Search trucks &amp; brands — try “diesel”, “Raptor”, “electric”…" aria-label="Search trucks and brands" />
+    </label>
+    <div class="pills" id="classPills" role="group" aria-label="Filter by size class">
+      <button class="pill" data-class="all" aria-pressed="true">All trucks</button>
+      <button class="pill" data-class="Compact" aria-pressed="false">Compact</button>
+      <button class="pill" data-class="Midsize" aria-pressed="false">Midsize</button>
+      <button class="pill" data-class="Full-size" aria-pressed="false">Full-size</button>
+      <button class="pill" data-class="Heavy Duty" aria-pressed="false">Heavy Duty</button>
+      <button class="pill" data-class="Electric" aria-pressed="false">Electric</button>
+    </div>
+    <select class="sort" id="sort" aria-label="Sort trucks">
+      <option value="name">Sort: Name A–Z</option>
+      <option value="tow">Sort: Most towing</option>
+      <option value="payload">Sort: Most payload</option>
+    </select>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><h2><span class="bar">/</span> Filter by Brand</h2></div>
+    <p class="sec-sub">Tap a brand to see only its trucks. Tap it again to clear.</p>
+    <div class="brands" id="brandGrid"></div>
+  </section>
+
+  <section id="lineup">
+    <div class="sec-head"><h2><span class="bar">/</span> The Full Lineup</h2><span id="count" style="color:var(--muted);font-weight:600"></span></div>
+    <p class="sec-sub">Max towing and payload are the highest factory ratings for recent model years and change with cab, bed, engine, and axle — always confirm the exact configuration with the manufacturer before you tow. Tap a truck's name for its full details.</p>
+    <div class="grid" id="truckGrid"></div>
+    <div class="empty" id="emptyState" hidden>No trucks match that search. Try a brand name like “Ford”, a class like “midsize”, or clear the filters.</div>
+
+    <div class="tray" id="tray">
+      <div class="row">
+        <strong class="cond" style="font-size:1.2rem;text-transform:uppercase">Compare</strong>
+        <span class="tray-count" id="trayCount"></span>
+        <div class="slots" id="slots"></div>
+        <button id="openCmp" disabled>Compare trucks</button>
+        <button id="clearCmp" class="ghost">Clear</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Pickup Trucks USA</strong>
+        <p>Every pickup truck brand sold in the United States — from compact runabouts to heavy-duty diesels and electric trucks.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <strong>Explore</strong>
+        <a href="trucks.html">Trucks</a>
+        <a href="manufacturers.html">Manufacturers</a>
+        <a href="compare.html">Compare</a>
+        <a href="../index.html#guide">Buying guide</a>
+        <a href="../index.html#history">History</a>
+      </nav>
+      <div class="foot-gfp">
+        <strong>Gabe Farrell Productions</strong>
+        <p>Real-world truck builds, lifted diesels, and Super Duty action — follow the channel for the trucks on this page doing what they do best.</p>
+        <a href="https://youtube.com/@gabefarrellproductions" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
+    </div>
+    <p class="foot-legal"><strong>Pickup Trucks USA</strong> — a fan-made guide to every pickup brand and model sold in the United States. Towing and payload figures are maximum factory ratings for recent model years, vary by configuration, and are shown for comparison only — confirm specs with the manufacturer. Truck names and brand marks belong to their respective manufacturers. Nissan Titan ended production after the 2024 model year and is listed for reference.</p>
+  </div>
+</footer>
+
+<dialog id="cmpDialog" aria-label="Truck comparison">
+  <button class="x" id="closeCmp">Close ✕</button>
+  <h2 style="margin-bottom:14px"><span class="bar">/</span> Head to Head</h2>
+  <div id="cmpBody"></div>
+</dialog>
+
+<dialog id="imgDialog" aria-label="Truck photo">
+  <button class="x" id="closeImg">Close ✕</button>
+  <img class="big" id="bigImg" src="../images/image-01.jpg" alt="Pickup truck photo" />
+  <p class="cap" id="imgCap"></p>
+</dialog>
+
+<dialog id="detailDialog" aria-label="Truck details">
+  <button class="x" id="closeDetail">Close ✕</button>
+  <div id="detailBody"></div>
+</dialog>
+
+<script src="../js/data.js"></script>
+<script>
+// Photo paths in the shared data are root-relative ("images/..."); from
+// pages/ they need the "../" prefix before the shared scripts render.
+TRUCKS.forEach(function (t) { if (t.img && t.img.indexOf("../") !== 0) t.img = "../" + t.img; });
+</script>
+<script src="../js/search.js"></script>
+<script src="../js/compare.js"></script>
+<script src="../js/gallery.js"></script>
+<script src="../js/pages.js"></script>
+<script src="../js/nav.js"></script>
+<script src="../js/script.js"></script>
+<script>
+ptuInitAuthLink("login.html", "account.html");
+(function () {
+  // Deep link: trucks.html?brand=Ford pre-filters the list.
+  var b = ptuQuery("brand");
+  if (b && BRANDS.some(function (x) { return x.name === b; })) {
+    state.brand = b;
+    renderBrands();
+    renderTrucks();
+  }
+  // Tap a truck name for its full details.
+  document.getElementById("truckGrid").addEventListener("click", function (e) {
+    var h = e.target.closest("h3");
+    if (!h) return;
+    var t = TRUCKS.find(function (x) { return x.name === h.textContent.trim(); });
+    if (!t) return;
+    var media = t.img
+      ? '<img src="' + ptuEsc(t.img) + '" alt="' + ptuEsc(t.alt || t.name) + '" />'
+      : "";
+    document.getElementById("detailBody").innerHTML =
+      '<div class="detail-head">' + media + '<div class="dtitle"><div class="brandline">' + ptuEsc(t.brand) + '</div><h2>' + ptuEsc(t.name) + '</h2>'
+      + '<div class="badges"><span class="badge">' + ptuEsc(t.cls) + '</span><span class="badge">' + ptuEsc(t.fuel) + '</span>'
+      + (t.note ? '<span class="badge">' + ptuEsc(t.note) + '</span>' : '') + '</div></div></div>'
+      + '<div class="detail-specs">'
+      + '<div class="spec"><b>' + ptuFmt(t.tow) + ' lb</b><span>Max towing</span></div>'
+      + '<div class="spec"><b>' + ptuFmt(t.payload) + ' lb</b><span>Max payload</span></div>'
+      + '<div class="spec"><b>' + ptuEsc(t.cls) + '</b><span>Size class</span></div>'
+      + '<div class="spec"><b>' + ptuEsc(t.fuel) + '</b><span>Power</span></div>'
+      + '</div>'
+      + '<p>' + ptuEsc(t.best) + '</p>'
+      + '<p class="spec-note">Towing and payload are maximum factory ratings for recent model years and change with cab, bed, engine, and axle — always confirm the exact configuration with the manufacturer before you tow.</p>';
+    document.getElementById("detailDialog").showModal();
+  });
+  document.getElementById("closeDetail").addEventListener("click", function () {
+    document.getElementById("detailDialog").close();
+  });
+})();
+</script>
+</body>
+</html>

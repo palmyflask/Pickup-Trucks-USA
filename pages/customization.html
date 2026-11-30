@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Customization Center — Pickup Trucks USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="wordmark" href="../index.html">Pickup Trucks <span>USA</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span class="bars" aria-hidden="true">☰</span> <span>Menu</span></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a class="nav-link" href="trucks.html">Trucks</a>
+      <a class="nav-link" href="manufacturers.html">Manufacturers</a>
+      <a class="nav-link" href="compare.html">Compare</a>
+      <a class="nav-link" href="customization.html">Customization</a>
+      <a class="nav-link" href="color-vault.html">Color Vault</a>
+      <a class="nav-link" href="videos.html">Videos</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="auth-link" id="authLink" href="login.html">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Home</a> / Customization</div>
+    <h1>Customization Center</h1>
+    <p>Lifts, wheels, tires, and the rest of the build — what each upgrade does, and a simple planner to sketch out your truck. This is a planning tool, not a store: no prices, no checkout, no 3D preview yet.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <div class="sec-head"><h2><span class="bar">/</span> What Each Upgrade Does</h2></div>
+    <div class="cols">
+      <div class="info"><div class="big">Lift kits</div><h3>Height &amp; clearance</h3><p>A lift raises the truck for bigger tires and more ground clearance. A small leveling kit evens out the factory rake; a full suspension lift changes ride, handling, and towing manners — get the alignment and geometry checked by a shop.</p></div>
+      <div class="info"><div class="big">Wheels</div><h3>Size &amp; stance</h3><p>Wheel diameter, width, and offset decide how the truck sits and whether the tires clear the fenders. Forged wheels are lighter and stronger than cast; always match the bolt pattern and load rating to your truck.</p></div>
+      <div class="info"><div class="big">Tires</div><h3>Grip &amp; ride</h3><p>All-terrains balance road manners and dirt; mud-terrains grip off-road but are louder and wear faster on pavement; highway tires are quietest. Bigger tires change gearing, speedometer readings, and fuel economy.</p></div>
+      <div class="info"><div class="big">Grilles</div><h3>Front-end look</h3><p>A new grille changes the truck's face more than almost any other single part. Make sure it keeps airflow to the radiator and any sensors or cameras behind it working.</p></div>
+      <div class="info"><div class="big">Bumpers</div><h3>Protection &amp; mounts</h3><p>Steel bumpers add protection and mounting points for winches and lights, but they add weight up front — which matters for payload and for how the suspension sits.</p></div>
+      <div class="info"><div class="big">Lighting</div><h3>See &amp; be seen</h3><p>LED light bars, fog lights, and bed lights help off-road and at the jobsite. Check local rules on auxiliary lights, and aim them so they don't blind other drivers.</p></div>
+      <div class="info"><div class="big">Exhaust</div><h3>Sound &amp; flow</h3><p>A cat-back exhaust changes the sound and can free up a little flow. Keep it emissions-legal: never remove or defeat catalytic converters or diesel emissions equipment.</p></div>
+      <div class="info"><div class="big">Bed accessories</div><h3>Work &amp; play</h3><p>Tonneau covers, bed liners, racks, and toolboxes make the bed more useful. A cover helps fuel economy slightly and keeps cargo dry; a rack carries kayaks, ladders, and rooftop tents.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2><span class="bar">/</span> Build Your Truck — Planner</h2></div>
+    <p class="sec-sub">Pick a truck and a few parts to sketch out a build. The planner only lists your choices — it does not price them, order them, or show a 3D preview.</p>
+    <div class="plan-grid">
+      <div class="plan-field">
+        <label for="planTruck">Your truck</label>
+        <select id="planTruck"></select>
+        <p>Start with the truck the build is based on.</p>
+      </div>
+      <div class="plan-field">
+        <label for="planLift">Lift</label>
+        <select id="planLift">
+          <option value="Stock height">Stock height</option>
+          <option value="2 in leveling kit">2 in leveling kit</option>
+          <option value="4 in suspension lift">4 in suspension lift</option>
+          <option value="6 in suspension lift">6 in suspension lift</option>
+        </select>
+        <p>Height changes need an alignment and a geometry check.</p>
+      </div>
+      <div class="plan-field">
+        <label for="planWheels">Wheels</label>
+        <select id="planWheels">
+          <option value="Stock wheels">Stock wheels</option>
+          <option value="17 in all-terrain wheels">17 in all-terrain wheels</option>
+          <option value="20 in forged wheels">20 in forged wheels</option>
+          <option value="22 in chrome wheels">22 in chrome wheels</option>
+        </select>
+        <p>Match bolt pattern and load rating to your truck.</p>
+      </div>
+      <div class="plan-field">
+        <label for="planTires">Tires</label>
+        <select id="planTires">
+          <option value="Stock all-season tires">Stock all-season tires</option>
+          <option value="All-terrain tires">All-terrain tires</option>
+          <option value="Mud-terrain tires">Mud-terrain tires</option>
+          <option value="Highway touring tires">Highway touring tires</option>
+        </select>
+        <p>Bigger tires change gearing, speedometer readings, and fuel economy.</p>
+      </div>
+    </div>
+    <div class="plan-summary" id="planSummary">
+      <h3>Your build</h3>
+      <ul id="planList"></ul>
+      <p class="plan-note">Planning summary only — no prices, no ordering, no 3D preview. Save your build from your account page once logins are turned on.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Pickup Trucks USA</strong>
+        <p>Every pickup truck brand sold in the United States — from compact runabouts to heavy-duty diesels and electric trucks.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <strong>Explore</strong>
+        <a href="trucks.html">Trucks</a>
+        <a href="manufacturers.html">Manufacturers</a>
+        <a href="compare.html">Compare</a>
+        <a href="../index.html#guide">Buying guide</a>
+        <a href="../index.html#history">History</a>
+      </nav>
+      <div class="foot-gfp">
+        <strong>Gabe Farrell Productions</strong>
+        <p>Real-world truck builds, lifted diesels, and Super Duty action — follow the channel for the trucks on this page doing what they do best.</p>
+        <a href="https://youtube.com/@gabefarrellproductions" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
+    </div>
+    <p class="foot-legal"><strong>Pickup Trucks USA</strong> — a fan-made guide to every pickup brand and model sold in the United States. Towing and payload figures are maximum factory ratings for recent model years, vary by configuration, and are shown for comparison only — confirm specs with the manufacturer. Truck names and brand marks belong to their respective manufacturers. Nissan Titan ended production after the 2024 model year and is listed for reference.</p>
+  </div>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/pages.js"></script>
+<script src="../js/nav.js"></script>
+<script>
+ptuInitAuthLink("login.html", "account.html");
+(function () {
+  var truckSel = document.getElementById("planTruck");
+  truckSel.innerHTML = TRUCKS.map(function (t) {
+    return '<option value="' + ptuEsc(t.name) + '">' + ptuEsc(t.name) + ' — ' + ptuEsc(t.brand) + '</option>';
+  }).join("");
+  function update() {
+    var t = TRUCKS.find(function (x) { return x.name === truckSel.value; });
+    var items = [
+      "<b>Truck:</b> " + ptuEsc(truckSel.value) + (t ? " (" + ptuEsc(t.cls) + ", up to " + ptuFmt(t.tow) + " lb max towing)" : ""),
+      "<b>Lift:</b> " + ptuEsc(document.getElementById("planLift").value),
+      "<b>Wheels:</b> " + ptuEsc(document.getElementById("planWheels").value),
+      "<b>Tires:</b> " + ptuEsc(document.getElementById("planTires").value)
+    ];
+    document.getElementById("planList").innerHTML = items.map(function (i) { return "<li>" + i + "</li>"; }).join("");
+  }
+  ["planTruck", "planLift", "planWheels", "planTires"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", update);
+  });
+  update();
+})();
+</script>
+</body>
+</html>

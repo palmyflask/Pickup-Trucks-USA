@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Compare Trucks — Pickup Trucks USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="wordmark" href="../index.html">Pickup Trucks <span>USA</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span class="bars" aria-hidden="true">☰</span> <span>Menu</span></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a class="nav-link" href="trucks.html">Trucks</a>
+      <a class="nav-link" href="manufacturers.html">Manufacturers</a>
+      <a class="nav-link" href="compare.html">Compare</a>
+      <a class="nav-link" href="customization.html">Customization</a>
+      <a class="nav-link" href="color-vault.html">Color Vault</a>
+      <a class="nav-link" href="videos.html">Videos</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="auth-link" id="authLink" href="login.html">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Home</a> / Compare</div>
+    <h1>Compare Trucks</h1>
+    <p>Pick any 2 or 3 trucks and see them side by side — size class, power, max towing, max payload, and what each one is known for.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <div class="sec-head"><h2><span class="bar">/</span> Pick Your Trucks</h2><span class="pick-count" id="pickCount"></span></div>
+    <p class="sec-sub">Tap trucks to add them to the comparison. Picking a fourth replaces the first one.</p>
+    <div class="pick-list" id="pickList"></div>
+    <div class="compare-actions">
+      <button id="showCompare" disabled>Compare selected trucks</button>
+      <button id="clearPick" class="ghost">Clear</button>
+    </div>
+    <div id="compareOut"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Pickup Trucks USA</strong>
+        <p>Every pickup truck brand sold in the United States — from compact runabouts to heavy-duty diesels and electric trucks.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <strong>Explore</strong>
+        <a href="trucks.html">Trucks</a>
+        <a href="manufacturers.html">Manufacturers</a>
+        <a href="compare.html">Compare</a>
+        <a href="../index.html#guide">Buying guide</a>
+        <a href="../index.html#history">History</a>
+      </nav>
+      <div class="foot-gfp">
+        <strong>Gabe Farrell Productions</strong>
+        <p>Real-world truck builds, lifted diesels, and Super Duty action — follow the channel for the trucks on this page doing what they do best.</p>
+        <a href="https://youtube.com/@gabefarrellproductions" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
+    </div>
+    <p class="foot-legal"><strong>Pickup Trucks USA</strong> — a fan-made guide to every pickup brand and model sold in the United States. Towing and payload figures are maximum factory ratings for recent model years, vary by configuration, and are shown for comparison only — confirm specs with the manufacturer. Truck names and brand marks belong to their respective manufacturers. Nissan Titan ended production after the 2024 model year and is listed for reference.</p>
+  </div>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/pages.js"></script>
+<script src="../js/compare-page.js"></script>
+<script src="../js/nav.js"></script>
+<script>ptuInitAuthLink("login.html", "account.html");</script>
+</body>
+</html>
