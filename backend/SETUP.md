@@ -70,6 +70,44 @@ tier + Vercel free Hobby plan). The static site keeps working the whole time
       it should list the trucks, manufacturers and other tables.
 - [ ] Open **https://pickup-trucks-usa.vercel.app/api/health** — it should
       show `"configured": true`.
+- [ ] Open the site and tap **Help desk** → **Ask AI**. Before the next
+      step it will say the AI help desk is not turned on yet — that is
+      honest, not an error.
+
+## 7. Turn on the AI help desk (free Gemini key)
+
+The AI help desk only works on the Vercel address, never on GitHub Pages.
+
+- [ ] Open **https://aistudio.google.com/app/apikey** on your phone and
+      sign in with Google.
+- [ ] Tap **Create API key** and copy the key it shows.
+- [ ] In Vercel, open project **pickup-trucks-usa** → **Settings** →
+      **Environment Variables** and add:
+  - `GEMINI_API_KEY` → the key you just copied (tick **Sensitive**)
+- [ ] Go to **Deployments**, tap the latest deployment's **⋯** menu →
+      **Redeploy**.
+- [ ] Open the site and tap **Help desk** → **Ask AI** and ask a question
+      about a truck — you should get an answer grounded in the site's
+      real truck data. If it says the AI is not turned on yet, the
+      redeploy in the step above did not happen.
+
+## 8. Turn on Tidio live chat (optional, free)
+
+The built-in AI help desk above is the main help desk. Tidio is an extra
+bubble for live human support. Skip this step if you do not want it — the
+site works fine without it.
+
+- [ ] Open **https://www.tidio.com** and create a free account.
+- [ ] In Tidio, open **Settings** → **Channels** → **Live Chat** (or
+      **Settings** → **Installation**) and copy your **public key** — the
+      string in the widget code, e.g. the `xxxxxx` in
+      `//code.tidiochat.com/xxxxxx.js`.
+- [ ] In the GitHub repo, open `js/chat.js` and paste the key into
+      `TIDIO_PUBLIC_KEY` (replace the empty `''`).
+- [ ] Commit/push the change and let Vercel redeploy.
+- [ ] The Tidio bubble then appears **bottom-left** on the site, while the
+      built-in community chat and AI help desk buttons stay bottom-right.
+      If the key is not set, Tidio stays hidden — nothing breaks.
 
 ## If something does not work
 
@@ -81,3 +119,10 @@ tier + Vercel free Hobby plan). The static site keeps working the whole time
   signed up with.
 - The GitHub Pages address (`palmyflask.github.io/...`) never has the
   backend — the login/account/admin features only work on the Vercel address.
+- Community chat or help desk says "not turned on yet" → the Supabase env
+  vars in step 4 are missing, or the redeploy did not happen.
+- AI help desk says "not turned on yet" → `GEMINI_API_KEY` from step 7 is
+  missing, or the redeploy after adding it did not happen.
+- Tidio bubble does not appear → no real public key in `TIDIO_PUBLIC_KEY`
+  in `js/chat.js` (step 8). That is normal — the built-in AI help desk is
+  what visitors use until then.

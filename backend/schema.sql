@@ -202,6 +202,34 @@ create table if not exists public.favorites (
   unique (user_id, item_type, item_id)
 );
 
+-- ---------- community chat messages ----------
+-- Public chat on the site. Anyone can read; only signed-in users can post.
+-- author is the display name (or email prefix) captured at post time so
+-- reads never need a profile join.
+create table if not exists public.chat_messages (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references public.profiles (id) on delete set null,
+  author text not null,
+  message text not null check (char_length(message) between 1 and 1000),
+  created_at timestamptz not null default now()
+);
+create index if not exists chat_messages_created_idx on public.chat_messages (created_at);
+
+-- ---------- support messages (help desk) ----------
+-- Anyone can send one (signed-in users get user_id set; visitors leave an
+-- email so an admin can reply). Only admins can read all of them; a user
+-- can read only their own.
+create table if not exists public.support_messages (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references public.profiles (id) on delete set null,
+  email text,
+  message text not null check (char_length(message) between 1 and 2000),
+  status text not null default 'open' check (status in ('open', 'answered', 'closed')),
+  created_at timestamptz not null default now()
+);
+create index if not exists support_messages_status_idx on public.support_messages (status);
+create index if not exists support_messages_created_idx on public.support_messages (created_at);
+
 -- ============================================================================
 -- Row Level Security
 -- ============================================================================
@@ -216,6 +244,8 @@ alter table public.saved_trucks enable row level security;
 alter table public.saved_comparisons enable row level security;
 alter table public.saved_builds enable row level security;
 alter table public.favorites enable row level security;
+alter table public.chat_messages enable row level security;
+alter table public.support_messages enable row level security;
 
 -- profiles: read your own row (or any row if you are an admin); update your own.
 create policy "profiles: read own or admin"
@@ -246,6 +276,17 @@ create policy "saved_trucks: owner only" on public.saved_trucks for all using (u
 create policy "saved_comparisons: owner only" on public.saved_comparisons for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "saved_builds: owner only" on public.saved_builds for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "favorites: owner only" on public.favorites for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Community chat: anyone can read; only signed-in users can post,
+-- and only as themselves.
+create policy "chat_messages: public read" on public.chat_messages for select using (true);
+create policy "chat_messages: signed-in post" on public.chat_messages for insert with check (user_id = auth.uid());
+
+-- Help desk: anyone can send a message; only admins can read all of them;
+-- a signed-in user can read only their own.
+create policy "support_messages: anyone can send" on public.support_messages for insert with check (true);
+create policy "support_messages: admin read all" on public.support_messages for select using (public.is_admin());
+create policy "support_messages: read own" on public.support_messages for select using (user_id = auth.uid());
 
 -- ============================================================================
 -- Seed data (generated from data/manufacturers.json + data/trucks.json)

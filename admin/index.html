@@ -53,8 +53,8 @@
   var bodyRows = document.getElementById('bodyRows');
   var tableNote = document.getElementById('tableNote');
 
-  var TABLES = ['trucks', 'manufacturers', 'colors', 'wheels', 'videos', 'gallery_items'];
-  var LABELS = { trucks: 'Trucks', manufacturers: 'Manufacturers', colors: 'Colors', wheels: 'Wheels', videos: 'Videos', gallery_items: 'Gallery' };
+  var TABLES = ['trucks', 'manufacturers', 'colors', 'wheels', 'videos', 'gallery_items', 'chat_messages', 'support_messages'];
+  var LABELS = { trucks: 'Trucks', manufacturers: 'Manufacturers', colors: 'Colors', wheels: 'Wheels', videos: 'Videos', gallery_items: 'Gallery', chat_messages: 'Community chat', support_messages: 'Help desk' };
   var COLUMNS = {
     trucks: ['name', 'brand', 'cls', 'fuel', 'tow', 'payload', 'verified'],
     manufacturers: ['name', 'tag', 'models'],
@@ -62,6 +62,8 @@
     wheels: ['name', 'brand', 'diameter_min', 'diameter_max', 'finish', 'verified'],
     videos: ['title', 'source', 'youtube_url'],
     gallery_items: ['title', 'category', 'caption'],
+    chat_messages: ['author', 'message', 'created_at'],
+    support_messages: ['email', 'message', 'status', 'created_at'],
   };
 
   var cache = {};

@@ -1,0 +1,58 @@
+<!-- Community chat + AI help desk — Pickup Trucks USA.
+     REFERENCE SNIPPET: copy this markup into a page's <body> (and include
+     css/chat.css + js/chat.js + js/auth.js). Do NOT load it with fetch().
+     On the homepage the in-page anchors (#guide, #history) work as-is; on
+     other pages change them to index.html#guide / index.html#history.
+     The panels are honest: when the backend or the Gemini key is not
+     configured, they say so instead of faking a chat.
+     Tidio (optional live human support) loads only when TIDIO_PUBLIC_KEY is
+     set in js/chat.js; it appears bottom-left, clear of these buttons. -->
+<div class="chat-fabs" role="group" aria-label="Chat">
+  <button class="chat-fab chat-fab-help" id="helpFab" type="button"><span class="ico" aria-hidden="true">?</span> Help desk</button>
+  <button class="chat-fab chat-fab-community" id="chatFab" type="button"><span class="ico" aria-hidden="true">💬</span> Community chat</button>
+</div>
+
+<section class="chat-panel" id="chatPanel" aria-label="Community chat" role="dialog">
+  <div class="chat-head"><h3>Community chat</h3><button class="x" id="chatClose" type="button" aria-label="Close chat">✕</button></div>
+  <div class="chat-body" id="chatMessages"></div>
+  <div class="chat-notice" id="chatNotice" hidden></div>
+  <form class="chat-input" id="chatForm" hidden>
+    <input type="text" id="chatInput" placeholder="Message the other truck fans…" maxlength="1000" autocomplete="off" aria-label="Chat message" />
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<section class="chat-panel" id="helpPanel" aria-label="Help desk" role="dialog">
+  <div class="chat-head"><h3>Help desk</h3><button class="x" id="helpClose" type="button" aria-label="Close help desk">✕</button></div>
+  <div class="chat-tabs" role="group" aria-label="Help options">
+    <button id="helpTabAi" type="button" aria-pressed="true">Ask AI</button>
+    <button id="helpTabTeam" type="button" aria-pressed="false">Message the team</button>
+  </div>
+  <div id="aiPane">
+    <div class="chat-body" id="aiMessages">
+      <div class="chat-msg sys">Ask the AI anything about the trucks and features on this site — it answers from the site's real data.</div>
+    </div>
+    <div class="chat-notice" id="aiNotice" hidden></div>
+    <form class="chat-input" id="aiForm" hidden>
+      <input type="text" id="aiInput" placeholder="Ask about a truck, a feature…" maxlength="500" autocomplete="off" aria-label="Ask the AI help desk" />
+      <button type="submit" id="aiSendBtn">Ask</button>
+    </form>
+  </div>
+  <div id="teamPane" hidden>
+    <div class="chat-links">
+      <a href="#guide">Buying guide</a>
+      <a href="#history">Pickup history</a>
+      <a href="https://youtube.com/@gabefarrellproductions" target="_blank" rel="noopener">Gabe Farrell Productions</a>
+    </div>
+    <div class="chat-notice" id="supportNotice" hidden></div>
+    <form class="chat-form" id="supportForm" hidden>
+      <div id="supportEmailRow">
+        <label for="supportEmail">Your email (so the team can reply)</label>
+        <input type="email" id="supportEmail" autocomplete="email" />
+      </div>
+      <label for="supportMsg">Your message</label>
+      <textarea id="supportMsg" maxlength="2000" placeholder="What do you need help with?"></textarea>
+      <button class="btn-primary" type="submit" id="supportSendBtn">Send message to the team</button>
+    </form>
+  </div>
+</section>

@@ -5,6 +5,8 @@ function renderTray(){
     html += state.compare[i] ? '<span class="slot">'+state.compare[i]+'</span>' : '<span class="slot none">Empty slot</span>';
   }
   slots.innerHTML = html;
+  var count = document.getElementById("trayCount");
+  if (count) count.textContent = state.compare.length + (state.compare.length === 1 ? " truck selected" : " trucks selected");
   document.getElementById("openCmp").disabled = state.compare.length < 2;
 }
 function toggleCompare(name){

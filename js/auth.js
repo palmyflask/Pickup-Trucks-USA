@@ -13,15 +13,22 @@
 
   function getConfig() {
     if (!configPromise) {
-      configPromise = fetch('/api/config')
-        .then(function (r) {
-          return r.json().then(function (j) {
-            return { ok: r.ok, configured: r.ok, data: j };
+      if (typeof fetch !== 'function') {
+        // Very old browser (or a test environment) without fetch: the
+        // backend simply cannot be reached. Report not-configured instead
+        // of throwing, so callers show the honest "not turned on yet" state.
+        configPromise = Promise.resolve({ ok: false, configured: false, data: null });
+      } else {
+        configPromise = fetch('/api/config')
+          .then(function (r) {
+            return r.json().then(function (j) {
+              return { ok: r.ok, configured: r.ok, data: j };
+            });
+          })
+          .catch(function () {
+            return { ok: false, configured: false, data: null };
           });
-        })
-        .catch(function () {
-          return { ok: false, configured: false, data: null };
-        });
+      }
     }
     return configPromise;
   }

@@ -1,0 +1,27 @@
+<!-- Shared site header — Pickup Trucks USA.
+     REFERENCE SNIPPET: copy this markup into a new page's <body> (adjust the
+     relative paths: "css/..." from the root, "../css/..." from pages/ or
+     admin/). Do NOT load it with fetch() — fetch fails on file:// and the
+     site must keep working on GitHub Pages.
+     Nav links point at homepage section anchors until their pages are built
+     in Phase 4: Trucks/Compare/Gallery -> #lineup, Manufacturers/Color
+     Vault -> #brands, Customization -> #guide, Videos/Contact -> #featured,
+     About -> #history. The hamburger button is wired by js/nav.js. -->
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="wordmark" href="index.html">Pickup Trucks <span>USA</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span class="bars" aria-hidden="true">☰</span> <span>Menu</span></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a class="nav-link" href="pages/trucks.html">Trucks</a>
+      <a class="nav-link" href="pages/manufacturers.html">Manufacturers</a>
+      <a class="nav-link" href="pages/compare.html">Compare</a>
+      <a class="nav-link" href="pages/customization.html">Customization</a>
+      <a class="nav-link" href="pages/color-vault.html">Color Vault</a>
+      <a class="nav-link" href="pages/videos.html">Videos</a>
+      <a class="nav-link" href="pages/gallery.html">Gallery</a>
+      <a class="nav-link" href="pages/about.html">About</a>
+      <a class="nav-link" href="pages/contact.html">Contact</a>
+      <a class="auth-link" id="authLink" href="pages/login.html">Log in</a>
+    </nav>
+  </div>
+</header>

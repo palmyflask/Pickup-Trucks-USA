@@ -12,6 +12,8 @@ with `_`). Environment variables (set in Vercel, never in the repo):
 | `SUPABASE_URL` | Vercel env vars | Supabase project URL |
 | `SUPABASE_ANON_KEY` | Vercel env vars | Public key (browser + public reads) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel env vars (Sensitive) | Server-side admin reads/writes |
+| `GEMINI_API_KEY` | Vercel env vars (Sensitive) | Google Gemini API key (free tier) — powers the AI help desk (`/api/helpdesk`). Get one free from Google AI Studio (see `backend/SETUP.md`). Without it the AI help desk says plainly it is not turned on yet and never fakes answers. |
+| `GEMINI_MODEL` | Vercel env vars (optional) | Gemini model name, default `gemini-3.8-flash`. |
 
 ## Endpoints
 
@@ -51,11 +53,54 @@ token, so Row Level Security enforces that a user only touches their own rows.
 ### `GET /api/admin` · `POST /api/admin` · `DELETE /api/admin`
 Requires a valid token **and** `is_admin = true` on the profile, otherwise
 403. Tables allowlisted: `trucks`, `manufacturers`, `colors`, `wheels`,
-`videos`, `gallery_items`.
+`videos`, `gallery_items`, `chat_messages`, `support_messages`.
 - `GET ?table=<name>` → `{ table, count, rows }`; no `table` → counts + rows
   for every table.
 - `POST { table, row }` inserts; `POST { table, id, row }` updates.
 - `DELETE { table, id }` deletes.
+
+### `GET /api/chat` · `POST /api/chat`
+Community chat (human-to-human, signed-in users only).
+- `GET` → the latest 50 messages `{ messages: [{ id, user_id, author, message, created_at }] }`, oldest first.
+- `POST { message }` — requires `Authorization: Bearer <access_token>`.
+  The message (1–1000 chars) is stored in `chat_messages`; the author name
+  comes from the profile, never from the request. Returns 503
+  `backend_not_configured` until Supabase is set up.
+
+### `POST /api/support` · `GET /api/support`
+Help-desk tickets ("message the team"). No fake instant reply — a ticket is
+stored for an admin to read/reply to later.
+- `POST { message, email? }` — anyone. Signed-in users get `user_id` from
+  their token; signed-out visitors must include an `email`. Message 1–2000
+  chars. Stored in `support_messages` with `status: "open"`.
+- `GET ?status=` — admin only (same check as `/api/admin`), latest 100.
+
+### `POST /api/helpdesk` · `GET /api/helpdesk`
+The AI help desk (Google Gemini). **Vercel only** — it needs the Gemini key
+and the site's data files, neither of which exists on GitHub Pages.
+- `POST { question, history? }` — question up to 500 chars, up to 6 past
+  exchanges. The serverless function builds a system prompt at runtime from
+  `data/trucks.json` + `data/manufacturers.json` (bundled via `vercel.json`
+  `includeFiles`) with strict rules: answer only from the provided facts,
+  never invent specs/prices/hp/MPG/trims; towing/payload are maximum factory
+  ratings — say so and tell the visitor to confirm with the manufacturer; if
+  it is not in the data, say so. Calls Gemini
+  `generateContent` (`gemini-3.8-flash` by default) with temperature 0.3 and
+  a 400-token cap. Returns `{ answer }`.
+- `GET` → `{ configured: true|false }` only (never exposes the key).
+- Without `GEMINI_API_KEY`: 503 `ai_not_configured` — the help-desk panel
+  says plainly the AI is not turned on yet. Gemini errors return 502
+  `ai_unavailable`.
+
+### Tidio live chat (third-party, optional)
+The built-in AI help desk above is the primary help desk. **Tidio** is a
+separate, optional entry point for live human support: it only loads when a
+real public key is pasted into `TIDIO_PUBLIC_KEY` in `js/chat.js` (see
+`backend/SETUP.md`). Until then the Tidio widget stays hidden. Tidio is
+positioned bottom-left (css/chat.css `#tidio-chat-iframe`) so it never
+overlaps the built-in chat buttons (bottom-right) or the compare tray. No
+Tidio key is hardcoded or stored anywhere — a key only exists after the
+owner creates a free Tidio account and pastes it in.
 
 ## Errors
 

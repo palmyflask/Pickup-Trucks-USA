@@ -18,8 +18,25 @@ Vercel Serverless Functions (api/*.js, zero dependencies)
 Supabase Postgres (backend/schema.sql)
    profiles · manufacturers · trucks · colors · wheels
    gallery_items · videos · saved_trucks · saved_comparisons
-   saved_builds · favorites
+   saved_builds · favorites · chat_messages · support_messages
 ```
+
+Plus two chat features (see `api/README.md` for endpoints):
+
+- **Community chat** — human-to-human, signed-in users only, stored in
+  `chat_messages` (RLS: anyone can read, only signed-in users can post).
+- **Help desk** — two entry points that never fight:
+  - *Built-in (primary):* the **AI help desk** (`api/helpdesk.js` → Google
+    Gemini, free tier, grounded in `data/trucks.json` +
+    `data/manufacturers.json`, never invents specs) plus **tickets**
+    (`support_messages`, RLS: anyone can send, admins read all, users read
+    their own). No fake auto-replies — the AI says when it does not know,
+    and tickets are answered by a person later.
+  - *Third-party (optional):* **Tidio** live chat. Only loads when a real
+    Tidio public key is pasted into `TIDIO_PUBLIC_KEY` in `js/chat.js`.
+    Until then the Tidio widget stays hidden and the built-in AI help desk
+    is what visitors use. Tidio appears bottom-left, the built-in chat
+    buttons bottom-right, so they never overlap.
 
 ## Files
 
@@ -39,7 +56,15 @@ Supabase Postgres (backend/schema.sql)
 - `api/saved.js` — `GET/POST/DELETE /api/saved`, the signed-in user's saved
   items. Uses the user's token so RLS enforces ownership.
 - `api/admin.js` — `GET/POST/DELETE /api/admin`, admin-only content
-  management (allowlisted tables).
+  management (allowlisted tables, now including `chat_messages` and
+  `support_messages`).
+- `api/chat.js` — `GET/POST /api/chat`, community chat (signed-in posting).
+- `api/support.js` — `POST/GET /api/support`, help-desk tickets.
+- `api/helpdesk.js` — `POST /api/helpdesk`, the AI help desk (Google
+  Gemini, key from `GEMINI_API_KEY` env var; Vercel only).
+- `js/chat.js` + `css/chat.css` + `components/chat.html` — the community
+  chat + AI help desk UI (floating buttons bottom-right, panels, Tidio
+  loader with the `TIDIO_PUBLIC_KEY` placeholder).
 - `api/README.md` — endpoint reference.
 - `js/auth.js` — browser auth helper (no SDK; Supabase Auth over REST).
 - `pages/login.html`, `pages/signup.html`, `pages/account.html` — auth pages.
@@ -52,6 +77,8 @@ Supabase Postgres (backend/schema.sql)
 | `SUPABASE_URL` | `https://<project>.supabase.co` | From Supabase → Settings → API |
 | `SUPABASE_ANON_KEY` | anon / public key | From Supabase → Settings → API |
 | `SUPABASE_SERVICE_ROLE_KEY` | service_role key | Mark **Sensitive** in Vercel. Never put it in the repo or the browser. |
+| `GEMINI_API_KEY` | Google Gemini API key (free tier) | Powers the AI help desk. Get one free at **Google AI Studio** — https://aistudio.google.com/app/apikey — sign in, tap **Create API key**, copy it, add it in Vercel as `GEMINI_API_KEY` (mark **Sensitive**), then redeploy. Without it the AI help desk says plainly it is not turned on yet. The AI help desk only works on Vercel (never on GitHub Pages). |
+| `GEMINI_MODEL` | `gemini-3.8-flash` | Optional. Only change if Google renames the model. |
 
 After adding or changing env vars, redeploy in Vercel (Deployments → ⋯ → Redeploy).
 
@@ -65,6 +92,34 @@ After adding or changing env vars, redeploy in Vercel (Deployments → ⋯ → R
   anyone; saved data is owner-only; content writes are admin-only.
 - Admins are set by the owner in SQL only:
   `update public.profiles set is_admin = true where email = 'owner@example.com';`
+
+## Third-party live chat — Tidio (optional)
+
+The built-in AI help desk above is the primary help desk. **Tidio** is an
+extra, optional entry point for live human support (Tidio free tier has
+live chat and an AI chatbot of its own). It is **off by default** — no key
+is stored anywhere and no Tidio account exists yet.
+
+To turn it on (free):
+
+1. Go to **https://www.tidio.com** and create a free account.
+2. In Tidio, open **Settings → Channels → Live Chat** (or **Settings →
+   Installation**) and copy your **public key** — it is the string in the
+   chat widget code, e.g. the `xxxxxx` in
+   `//code.tidiochat.com/xxxxxx.js`. This is a public key, not a secret.
+3. In the repo, open `js/chat.js` and paste the key into
+   `TIDIO_PUBLIC_KEY` (replace the empty `''`).
+4. Push the change and let Vercel redeploy (GitHub Pages gets it too).
+5. The Tidio bubble then appears **bottom-left** on the site, while the
+   built-in community chat and AI help desk buttons stay bottom-right —
+   they never overlap. (Position is forced by the `#tidio-chat-iframe`
+   rule in `css/chat.css`; if Tidio changes its markup, that rule may
+   need updating.)
+
+Until the key is added, Tidio stays hidden and visitors use the built-in
+AI help desk. Never paste a real key into a public issue or chat message —
+put it only in `js/chat.js` (a public key is meant to be embedded in the
+page, but there is no reason to share it anywhere else).
 
 ## What is NOT built yet
 

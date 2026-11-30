@@ -1,7 +1,118 @@
-  @media (max-width:640px){
-    .cmp-table,.cmp-table tbody,.cmp-table tr,.cmp-table td,.cmp-table th{display:block;width:100%}
-    .cmp-table th{display:none}
-    .cmp-table tr{border-bottom:2px solid var(--line);padding:8px 0}
-    .cmp-table td{border-bottom:0;padding:6px 14px}
-    .cmp-table td:first-child{width:auto}
+/* Pickup Trucks USA — all responsive layout rules live here.
+   Breakpoints: mobile max-width:640px · tablet 641–1023px · desktop min-width:1024px.
+   Base styles in css/style.css are size-agnostic; this file only overrides
+   per breakpoint. No responsive rules anywhere else (except color-scheme). */
+
+/* ================= Desktop: min-width 1024px ================= */
+@media (min-width:1024px){
+  /* Full horizontal nav */
+  .menu-btn{display:none}
+  .site-nav{display:flex}
+  .site-header-inner{gap:12px}
+  .nav-link{padding:10px 8px;font-size:.88rem}
+
+  /* Premium showroom: wide hero, stats in a row */
+  .hero-inner{padding:72px 0 54px}
+  .hero-stats{flex-wrap:nowrap}
+
+  /* Truck grid: 3 columns. Brands: 4 columns. Size classes: 5 in a row. */
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .brands{grid-template-columns:repeat(4,1fr)}
+  #classes .cols{grid-template-columns:repeat(5,1fr)}
+
+  /* Buying guide + history side by side */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;align-items:start}
+  .duo section{padding-top:44px}
+}
+
+/* ================= Tablet + mobile: max-width 1023px =================
+   Condensed nav: hamburger button opens a dropdown panel. */
+@media (max-width:1023px){
+  .site-header{position:relative}
+  .site-header-inner{flex-wrap:nowrap}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+  .site-nav{display:none}
+  .site-nav.open{
+    display:flex;flex-direction:column;align-items:stretch;gap:0;
+    position:absolute;top:100%;left:0;right:0;z-index:40;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);padding:6px 0 10px;margin-left:0;
   }
+  .site-nav.open .nav-link{display:block;padding:12px 18px;min-height:var(--tap);border-radius:0}
+  .site-nav.open .nav-link:hover{background:var(--chip)}
+  .site-nav.open .auth-link{margin-left:0;padding:12px 18px;min-height:var(--tap)}
+}
+
+/* ================= Tablet: 641px–1023px ================= */
+@media (min-width:641px) and (max-width:1023px){
+  /* Truck grid: 2 columns. Brands: 2 columns. Size classes: 2 in a row. */
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .brands{grid-template-columns:repeat(2,1fr)}
+  #classes .cols{grid-template-columns:repeat(2,1fr)}
+
+  /* Hero stacks gracefully */
+  .hero-inner{padding:52px 0 40px}
+  .hero p.lede{max-width:560px}
+
+  /* Footer: two columns */
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ================= Mobile: max-width 640px ================= */
+@media (max-width:640px){
+  html,body{overflow-x:clip}
+
+  /* Hero stacks: image, heading, stats — stats become a 2-column grid */
+  .hero-inner{padding:40px 0 32px}
+  .hero p.lede{max-width:none}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hstat{padding:10px 12px}
+  .hstat b{font-size:1.35rem}
+
+  section{padding:32px 0 8px}
+  .sec-sub{margin-bottom:16px}
+
+  /* Toolbar: search full width, pills scroll horizontally, sort below */
+  .toolbar .row{gap:8px}
+  .search{flex:1 1 100%;min-height:var(--tap)}
+  .search input{min-height:var(--tap)}
+  .pills{flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;min-width:0;padding-bottom:2px}
+  .pill{flex:0 0 auto;min-height:var(--tap)}
+  select.sort{flex:0 0 auto;min-height:var(--tap)}
+
+  /* Truck grid: 1 column. Brands: 2 columns. Size classes: 1 column. */
+  .grid{grid-template-columns:1fr}
+  .brands{grid-template-columns:repeat(2,1fr);gap:10px}
+  .brand{padding:14px}
+  .brand .bname{font-size:1.35rem}
+  #classes .cols{grid-template-columns:1fr}
+  .card h3{font-size:1.35rem}
+
+  /* Touch targets: at least 44px */
+  .cmp-btn{min-height:var(--tap)}
+  .tray button{min-height:var(--tap)}
+  .feature a.btn{min-height:var(--tap)}
+
+  /* Compare tray becomes a fixed bottom bar: count + button */
+  body{padding-bottom:76px}
+  .tray{position:fixed;left:0;right:0;bottom:0;z-index:40;margin-top:0;padding:10px var(--gutter)}
+  .tray .row{flex-wrap:nowrap;gap:8px}
+  .tray .cond{display:none}
+  .tray .slots{display:none}
+  .tray-count{display:inline}
+  .tray button{padding:10px 14px}
+
+  /* Compare dialog table stacks */
+  .cmp-table,.cmp-table tbody,.cmp-table tr,.cmp-table td,.cmp-table th{display:block;width:100%}
+  .cmp-table th{display:none}
+  .cmp-table tr{border-bottom:2px solid var(--line);padding:8px 0}
+  .cmp-table td{border-bottom:0;padding:6px 14px}
+  .cmp-table td:first-child{width:auto}
+
+  /* Info sections + footer stack */
+  .steps li{padding:14px 14px 14px 56px}
+  .feature{padding:22px}
+  .feature h3{font-size:1.5rem}
+  .foot-grid{grid-template-columns:1fr;gap:20px}
+  dialog{padding:16px}
+}

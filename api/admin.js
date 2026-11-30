@@ -11,7 +11,7 @@
 // Tables are allowlisted below — no other table can be touched through here.
 const { ok, fail, env, supaFetch, bearerToken, getUser, isAdmin, readBody } = require('./_lib');
 
-var ALLOWED = ['trucks', 'manufacturers', 'colors', 'wheels', 'videos', 'gallery_items'];
+var ALLOWED = ['trucks', 'manufacturers', 'colors', 'wheels', 'videos', 'gallery_items', 'chat_messages', 'support_messages'];
 
 module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return res.status(204).end();
