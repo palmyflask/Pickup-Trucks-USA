@@ -161,3 +161,31 @@
   .foot-links a:hover{color:var(--accent)}
   .foot-gfp a{color:var(--accent);font-weight:700}
   .foot-legal{border-top:1px solid var(--line);padding-top:18px;margin:0}
+
+/* ---- Sign-in gate (js/gate.js) ---- */
+.gate{padding:56px 0 72px}
+.gate-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);max-width:640px;margin:0 auto;padding:36px 32px;box-shadow:var(--shadow);text-align:center}
+.gate-card h2{font-size:clamp(1.8rem,4vw,2.4rem);text-transform:uppercase;margin:0 0 12px;line-height:1.05}
+.gate-card .kicker{justify-content:center}
+.gate-card .kicker::after{content:"";width:28px;height:2px;background:var(--accent-grad);border-radius:2px;flex:0 0 auto}
+.gate-blurb{color:var(--muted);margin:0 auto 24px;max-width:520px}
+.gate-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.gate-actions .btn-primary,.gate-actions .btn-ghost{flex:1 1 200px;max-width:280px}
+.gate-divider{display:flex;align-items:center;gap:12px;margin:24px 0 16px;color:var(--muted);font-weight:600;font-size:.9rem}
+.gate-divider::before,.gate-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.gate .telegram-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.gate .telegram-wrap iframe{border:0}
+.gate .telegram-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;background:#229ED9;color:#fff;border:0;border-radius:10px;font:inherit;font-weight:700;padding:13px;min-height:2.8rem;cursor:pointer}
+.gate .telegram-btn:disabled{opacity:.55;cursor:default}
+.gate .telegram-btn svg{flex:none}
+.gate .telegram-note{color:var(--muted);font-size:.85rem;text-align:center;margin:0}
+.gate-error{background:var(--danger-bg);color:var(--danger-ink);border-radius:10px;padding:12px 14px;margin-top:16px;font-weight:600;text-align:left}
+.gate-note{color:var(--muted);font-size:.9rem;margin:22px auto 0;max-width:480px}
+.preview-prompt{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);padding:24px;margin:28px 0 8px;text-align:center;box-shadow:var(--shadow-sm)}
+.preview-prompt p{margin:0 0 18px;color:var(--muted)}
+.preview-prompt p strong{color:var(--ink)}
+.logout-link{color:var(--muted)!important}
+@media (max-width:640px){
+  .gate{padding:36px 0 56px}
+  .gate-card{padding:28px 20px}
+}
