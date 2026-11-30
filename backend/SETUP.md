@@ -109,6 +109,41 @@ site works fine without it.
       built-in community chat and AI help desk buttons stay bottom-right.
       If the key is not set, Tidio stays hidden — nothing breaks.
 
+## 9. Turn on "Sign in with Telegram" (free)
+
+Telegram sign-in lives on the login and sign-up pages. It needs a Telegram
+bot — the button stays disabled with a "coming soon" note until the bot is
+connected, so it never pretends to work.
+
+- [ ] On your phone, open **Telegram** and search for **@BotFather**.
+      The bot is already created and named **Pickup Trucks USA**, with the
+      @username **@pickuptrucksusa_bot**. If you ever need to create a new
+      one, send `/newbot` and follow the prompts (name `Pickup Trucks
+      USA`, and a username ending in `bot`). BotFather replies with a
+      **token** — a long string like `123456:ABC-DEF...`. **Keep the token
+      private** — it is the bot's password.
+- [ ] Still in @BotFather, send `/setdomain`, pick your bot, and set the
+      domain to `pickup-trucks-usa.vercel.app` (Telegram only shows the
+      button on domains you register here).
+- [ ] In the GitHub repo, open `js/telegram.js` — the bot username is
+      already there: `pickuptrucksusa_bot`. If the bot ever changes,
+      update that one line, push, and let Vercel redeploy.
+- [ ] In Vercel, open project **pickup-trucks-usa** → **Settings** →
+      **Environment Variables** and add:
+  - `TELEGRAM_BOT_TOKEN` → the token BotFather gave you (tick **Sensitive**)
+- [ ] If you already ran `backend/schema.sql` before Telegram sign-in was
+      added, run this one extra query in the Supabase SQL Editor (fresh
+      installs already have it from `schema.sql`):
+  - Open `backend/migrations/001-telegram-id.sql` in GitHub, copy it,
+      paste it into a **New query** and tap **Run**.
+- [ ] Go to **Deployments**, tap the latest deployment's **⋯** menu →
+      **Redeploy**.
+- [ ] Open **https://pickup-trucks-usa.vercel.app/pages/login.html** — the
+      Telegram button should now be the real Telegram button (blue, with
+      the Telegram logo). Tap it, sign in with Telegram, and you should
+      land on **My Account**. The first Telegram sign-in creates the
+      account; later ones sign into the same account.
+
 ## If something does not work
 
 - Login page says "not turned on yet" → the Vercel env vars are missing or
@@ -126,3 +161,14 @@ site works fine without it.
 - Tidio bubble does not appear → no real public key in `TIDIO_PUBLIC_KEY`
   in `js/chat.js` (step 8). That is normal — the built-in AI help desk is
   what visitors use until then.
+- Telegram button says "coming soon" → no bot username in
+  `TELEGRAM_BOT_USERNAME` in `js/telegram.js` (step 9).
+- Telegram button says the login system is not connected → the Supabase
+  env vars in step 4 are missing, or the redeploy did not happen.
+- Telegram button shows "Bot domain invalid" → the domain was not set
+  with @BotFather (`/setdomain` → `pickup-trucks-usa.vercel.app`, step 9).
+  The button only works on the Vercel address, never on GitHub Pages or
+  `localhost`.
+- Telegram sign-in says "not turned on yet" after tapping the button →
+  `TELEGRAM_BOT_TOKEN` from step 9 is missing in Vercel, or the redeploy
+  after adding it did not happen.

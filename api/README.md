@@ -14,6 +14,7 @@ with `_`). Environment variables (set in Vercel, never in the repo):
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel env vars (Sensitive) | Server-side admin reads/writes |
 | `GEMINI_API_KEY` | Vercel env vars (Sensitive) | Google Gemini API key (free tier) — powers the AI help desk (`/api/helpdesk`). Get one free from Google AI Studio (see `backend/SETUP.md`). Without it the AI help desk says plainly it is not turned on yet and never fakes answers. |
 | `GEMINI_MODEL` | Vercel env vars (optional) | Gemini model name, default `gemini-3.8-flash`. |
+| `TELEGRAM_BOT_TOKEN` | Vercel env vars (Sensitive) | Telegram bot token from @BotFather — powers "Sign in with Telegram" (`/api/telegram-auth`). The bot username (public, not a secret) is `pickuptrucksusa_bot`, set in `TELEGRAM_BOT_USERNAME` at the top of `js/telegram.js`. Without the token the endpoint returns 503 `telegram_not_configured` and the button stays disabled (see `backend/SETUP.md` step 9). |
 
 ## Endpoints
 
@@ -40,6 +41,22 @@ Body `{ action, email, password }`.
 - `action: "login"` — returns `{ user, session: { access_token, refresh_token, expires_in } }`.
 - Passwords are never logged or stored here. Errors return 400/401 with a
   plain `message`.
+
+### `POST /api/telegram-auth`
+Body: the Telegram Login Widget auth object
+`{ id, first_name, last_name, username, photo_url, auth_date, hash }`.
+- Verifies the HMAC-SHA256 hash against `TELEGRAM_BOT_TOKEN` (Telegram's
+  login-widget check) and rejects data older than 24 hours.
+- Finds the Supabase user linked by `profiles.telegram_id` (or by the
+  synthetic email `telegram_<id>@telegram.pickup-trucks-usa.local`), or
+  creates one (email confirmed, random password the user never sees) and
+  links the profile. Returns `{ user, session }` in the same shape as
+  `POST /api/auth` login.
+- Without `TELEGRAM_BOT_TOKEN` (or the Supabase keys): 503
+  `telegram_not_configured`. Bad or stale Telegram data: 401
+  `telegram_auth_invalid`. The bot token never leaves the server.
+- Only works on Vercel — GitHub Pages has no API, so the button there
+  stays disabled.
 
 ### `GET /api/saved` · `POST /api/saved` · `DELETE /api/saved`
 Requires `Authorization: Bearer <access_token>`. The user's saved trucks,
@@ -106,5 +123,6 @@ owner creates a free Tidio account and pastes it in.
 
 Every error is JSON: `{ error: "<code>", message: "<plain words>" }`.
 Common codes: `backend_not_configured` (503 — set the env vars),
+`telegram_not_configured` (503 — set `TELEGRAM_BOT_TOKEN`),
 `unauthorized` (401 — log in), `forbidden` (403 — admin only),
 `method_not_allowed` (405), `invalid_*` (400 — bad input).

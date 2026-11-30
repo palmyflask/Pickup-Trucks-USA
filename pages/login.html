@@ -35,12 +35,15 @@
       <input id="password" type="password" autocomplete="current-password" required />
       <button class="btn-primary" type="submit" id="submitBtn">Log in</button>
     </form>
+    <div class="auth-divider"><span>or continue with</span></div>
+    <div id="telegramWrap" class="telegram-wrap"></div>
     <div id="msg" class="auth-msg err" hidden></div>
     <p class="auth-alt">No account yet? <a href="signup.html">Create one</a></p>
   </div>
 </main>
 
 <script src="../js/auth.js"></script>
+<script src="../js/telegram.js"></script>
 <script>
 (function () {
   var form = document.getElementById('loginForm');
@@ -60,6 +63,13 @@
       show(notice, 'Logins are not turned on yet — the site owner still needs to connect the database (see backend/SETUP.md). This form will not work until then.', 'info');
       btn.disabled = true;
     }
+    // Telegram sign-in: renders the real widget once a bot is connected,
+    // or a disabled "coming soon" button until then.
+    PTUTelegram.init('telegramWrap', {
+      backendReady: cfg.configured,
+      redirect: 'account.html',
+      onError: function (text) { show(msg, text); }
+    });
   });
 
   // Already signed in? Go straight to the account page.

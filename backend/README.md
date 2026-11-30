@@ -53,6 +53,17 @@ Plus two chat features (see `api/README.md` for endpoints):
 - `api/trucks.js` — `GET /api/trucks`. Database first, static
   `data/trucks.json` fallback (bundled via `vercel.json` `includeFiles`).
 - `api/auth.js` — `POST /api/auth` sign-up / login via Supabase Auth.
+- `api/telegram-auth.js` — `POST /api/telegram-auth`, "Sign in with
+  Telegram": verifies the Telegram login hash against `TELEGRAM_BOT_TOKEN`,
+  finds or creates a Supabase user linked by `profiles.telegram_id`, and
+  returns a session in the same shape as `POST /api/auth` login. Telegram
+  users get a synthetic email (`telegram_<id>@telegram.pickup-trucks-usa.local`)
+  and a fresh random password per login — Telegram is the login, the
+  password is never stored or shown. Returns 503 `telegram_not_configured`
+  without the bot token (or the Supabase keys).
+- `backend/migrations/001-telegram-id.sql` — adds `profiles.telegram_id`
+  for databases created before Telegram sign-in existed (fresh installs
+  get it from `schema.sql`). Safe to re-run.
 - `api/saved.js` — `GET/POST/DELETE /api/saved`, the signed-in user's saved
   items. Uses the user's token so RLS enforces ownership.
 - `api/admin.js` — `GET/POST/DELETE /api/admin`, admin-only content
@@ -67,6 +78,13 @@ Plus two chat features (see `api/README.md` for endpoints):
   loader with the `TIDIO_PUBLIC_KEY` placeholder).
 - `api/README.md` — endpoint reference.
 - `js/auth.js` — browser auth helper (no SDK; Supabase Auth over REST).
+- `js/telegram.js` — "Sign in with Telegram" button (Telegram Login
+  Widget). The bot username is the `TELEGRAM_BOT_USERNAME` constant at the
+  top of the file — empty until the owner creates a bot (see
+  `backend/SETUP.md` step 9). Until it is set, the button renders disabled
+  with a "coming soon" note; once set, the real Telegram widget button
+  appears and its callback posts to `/api/telegram-auth`, then signs the
+  visitor in through `PTUAuth.setSession` and redirects to the account page.
 - `pages/login.html`, `pages/signup.html`, `pages/account.html` — auth pages.
 - `admin/index.html` — admin dashboard skeleton (view-only for now).
 
@@ -79,6 +97,7 @@ Plus two chat features (see `api/README.md` for endpoints):
 | `SUPABASE_SERVICE_ROLE_KEY` | service_role key | Mark **Sensitive** in Vercel. Never put it in the repo or the browser. |
 | `GEMINI_API_KEY` | Google Gemini API key (free tier) | Powers the AI help desk. Get one free at **Google AI Studio** — https://aistudio.google.com/app/apikey — sign in, tap **Create API key**, copy it, add it in Vercel as `GEMINI_API_KEY` (mark **Sensitive**), then redeploy. Without it the AI help desk says plainly it is not turned on yet. The AI help desk only works on Vercel (never on GitHub Pages). |
 | `GEMINI_MODEL` | `gemini-3.8-flash` | Optional. Only change if Google renames the model. |
+| `TELEGRAM_BOT_TOKEN` | Telegram bot token from @BotFather | Powers "Sign in with Telegram" (`/api/telegram-auth`). The token is the bot's password — mark **Sensitive** in Vercel and never put it in the repo. The bot username goes in `TELEGRAM_BOT_USERNAME` at the top of `js/telegram.js` (a public name, not a secret). Without the token the endpoint returns 503 and the button stays disabled. See `backend/SETUP.md` step 9. |
 
 After adding or changing env vars, redeploy in Vercel (Deployments → ⋯ → Redeploy).
 
@@ -120,6 +139,35 @@ Until the key is added, Tidio stays hidden and visitors use the built-in
 AI help desk. Never paste a real key into a public issue or chat message —
 put it only in `js/chat.js` (a public key is meant to be embedded in the
 page, but there is no reason to share it anywhere else).
+
+## Sign in with Telegram
+
+The login and sign-up pages have a **Sign in with Telegram** button
+(Telegram Login Widget). It is **off by default** — no bot exists yet, so
+the button renders disabled with a "coming soon" note and never pretends
+to work.
+
+To turn it on (free, see `backend/SETUP.md` step 9):
+
+1. The bot is already created with **@BotFather** in Telegram and named
+   **Pickup Trucks USA** (@pickuptrucksusa_bot). Copy the **token**
+   BotFather gave for it (if you ever need a new bot: `/newbot`, name
+   `Pickup Trucks USA`, username ending in `bot`).
+2. In @BotFather, `/setdomain` → `pickup-trucks-usa.vercel.app` (Telegram
+   only shows the button on registered domains).
+3. Paste the bot username (`pickuptrucksusa_bot` — already set in
+   `TELEGRAM_BOT_USERNAME` at the top of `js/telegram.js`; change that
+   one line if the bot ever changes) and push.
+4. Add `TELEGRAM_BOT_TOKEN` in Vercel (Sensitive) and redeploy.
+5. If the database was created before Telegram sign-in existed, run
+   `backend/migrations/001-telegram-id.sql` in the Supabase SQL Editor.
+
+How it works: the widget hands the browser a signed auth object; the
+browser posts it to `POST /api/telegram-auth`, which verifies the
+HMAC-SHA256 hash against the bot token, finds or creates a Supabase user
+linked by `profiles.telegram_id`, and returns a session. The bot token
+never leaves the server. Telegram sign-in only works on the Vercel
+address — never on GitHub Pages, where there is no API.
 
 ## What is NOT built yet
 
