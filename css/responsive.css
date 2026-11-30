@@ -1,0 +1,7 @@
+  @media (max-width:640px){
+    .cmp-table,.cmp-table tbody,.cmp-table tr,.cmp-table td,.cmp-table th{display:block;width:100%}
+    .cmp-table th{display:none}
+    .cmp-table tr{border-bottom:2px solid var(--line);padding:8px 0}
+    .cmp-table td{border-bottom:0;padding:6px 14px}
+    .cmp-table td:first-child{width:auto}
+  }

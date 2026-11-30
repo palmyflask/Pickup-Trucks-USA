@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Ford",
+    "tag": "American · Est. 1903",
+    "meta": "Dearborn, Michigan — Ford Motor Company",
+    "models": "Maverick · Ranger · F-150 · F-150 Lightning · Super Duty",
+    "note": "The F-Series has been America's best-selling truck line for nearly five decades."
+  },
+  {
+    "name": "Chevrolet",
+    "tag": "American · Est. 1911",
+    "meta": "Detroit, Michigan — General Motors",
+    "models": "Colorado · Silverado 1500 · Silverado HD · Silverado EV",
+    "note": "Chevy built some of the first factory pickups and still fields a truck in every class."
+  },
+  {
+    "name": "GMC",
+    "tag": "American · Est. 1911",
+    "meta": "Detroit, Michigan — General Motors",
+    "models": "Canyon · Sierra 1500 · Sierra HD · Sierra EV · Hummer EV",
+    "note": "GM's premium truck brand — Denali luxury up top, and the electric Hummer flagship."
+  },
+  {
+    "name": "Ram",
+    "tag": "American · Est. 2010*",
+    "meta": "Auburn Hills, Michigan — Stellantis",
+    "models": "Ram 1500 · Ram 2500 · Ram 3500",
+    "note": "Split from Dodge in 2010 to focus purely on trucks. Famous for Cummins diesel torque. *Ram trucks date to the Dodge era, decades earlier."
+  },
+  {
+    "name": "Toyota",
+    "tag": "Japanese · US-built",
+    "meta": "US HQ Plano, Texas — Tundra built in San Antonio, TX",
+    "models": "Tacoma · Tundra",
+    "note": "The Tacoma owns the midsize class, and both Toyota trucks are assembled in Texas."
+  },
+  {
+    "name": "Nissan",
+    "tag": "Japanese · US-built",
+    "meta": "US HQ Franklin, Tennessee — Frontier built in Canton, MS",
+    "models": "Frontier · Titan (through 2024)",
+    "note": "The Frontier carries Nissan's truck line forward with a standard V6 and honest, simple spec."
+  },
+  {
+    "name": "Honda",
+    "tag": "Japanese · US-built",
+    "meta": "Ridgeline built in Lincoln, Alabama",
+    "models": "Ridgeline",
+    "note": "One truck, done Honda's way: unibody comfort, a dual-action tailgate, and an in-bed trunk."
+  },
+  {
+    "name": "Hyundai",
+    "tag": "Korean · US-built",
+    "meta": "Santa Cruz built in Montgomery, Alabama",
+    "models": "Santa Cruz",
+    "note": "Hyundai's 'Sport Adventure Vehicle' — a Tucson-based unibody pickup with a lockable in-bed trunk."
+  },
+  {
+    "name": "Jeep",
+    "tag": "American · Est. 1941",
+    "meta": "Toledo, Ohio — Stellantis",
+    "models": "Gladiator",
+    "note": "A Wrangler with a bed: removable top and doors, solid axles, and serious trail hardware."
+  },
+  {
+    "name": "Rivian",
+    "tag": "American EV · Est. 2009",
+    "meta": "Irvine, California — built in Normal, Illinois",
+    "models": "R1T",
+    "note": "The first modern electric adventure truck, with a gear tunnel and camp kitchen roots."
+  },
+  {
+    "name": "Tesla",
+    "tag": "American EV · Est. 2003",
+    "meta": "Austin, Texas — Cybertruck built at Giga Texas",
+    "models": "Cybertruck",
+    "note": "Stainless steel, steer-by-wire, and the most polarizing shape ever put on a pickup."
+  }
+]

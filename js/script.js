@@ -1,0 +1,2 @@
+renderBrands();
+renderTrucks();
