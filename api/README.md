@@ -15,6 +15,9 @@ with `_`). Environment variables (set in Vercel, never in the repo):
 | `GEMINI_API_KEY` | Vercel env vars (Sensitive) | Google Gemini API key (free tier) — powers the AI help desk (`/api/helpdesk`). Get one free from Google AI Studio (see `backend/SETUP.md`). Without it the AI help desk says plainly it is not turned on yet and never fakes answers. |
 | `GEMINI_MODEL` | Vercel env vars (optional) | Gemini model name, default `gemini-3.8-flash`. |
 | `TELEGRAM_BOT_TOKEN` | Vercel env vars (Sensitive) | Telegram bot token from @BotFather — powers "Sign in with Telegram" (`/api/telegram-auth`). The bot username (public, not a secret) is `pickuptrucksusa_bot`, set in `TELEGRAM_BOT_USERNAME` at the top of `js/telegram.js`. Without the token the endpoint returns 503 `telegram_not_configured` and the button stays disabled (see `backend/SETUP.md` step 9). |
+| `WHATSAPP_PHONE_NUMBER_ID` | Vercel env vars | WhatsApp Business Phone Number ID (digits) — powers "Sign in with WhatsApp" (`/api/whatsapp-send-code`, `/api/whatsapp-verify-code`). It must belong to the WhatsApp Business number **+1 850-716-5099**, which is the number the codes are sent from. Without it (or the access token) the endpoints return 503 `whatsapp_not_configured` and the button says plainly it is not turned on yet (see `backend/SETUP.md` step 10). |
+| `WHATSAPP_ACCESS_TOKEN` | Vercel env vars (Sensitive) | WhatsApp Business permanent access token — same as above. The token that lets the site send WhatsApp messages. Never put it in the repo. |
+| `WHATSAPP_TEMPLATE_NAME` | Vercel env vars (optional) | Pre-approved WhatsApp template name (one `{{1}}` body parameter for the code). When set, codes are sent through this template instead of a plain text message — the only way to reach people who have never messaged the business. |
 
 ## Endpoints
 
@@ -57,6 +60,43 @@ Body: the Telegram Login Widget auth object
   `telegram_auth_invalid`. The bot token never leaves the server.
 - Only works on Vercel — GitHub Pages has no API, so the button there
   stays disabled.
+
+### `POST /api/whatsapp-send-code`
+"Sign in with WhatsApp", step 1. Body `{ phone }` (international format,
+e.g. `+1 850 716 5099`).
+- Generates a random 6-digit code, stores only its SHA256 hash in
+  `whatsapp_codes` (10-minute expiry, single-use), and sends it to the
+  visitor in WhatsApp through Meta's WhatsApp Business Cloud API. Codes
+  are sent from the WhatsApp Business number **+1 850-716-5099** (the
+  sender is whichever number `WHATSAPP_PHONE_NUMBER_ID` belongs to).
+  Returns `{ sent: true, expires_in: 600 }`. The code is never returned
+  or logged, and the response never says whether a phone number exists.
+- Sending is rate-limited to 3 codes per phone number per hour (429
+  `rate_limited`). A plain text message is sent by default; when
+  `WHATSAPP_TEMPLATE_NAME` is set, the code goes through that
+  pre-approved template instead (templates are the only way to reach
+  people who have never messaged the business).
+- Without `WHATSAPP_PHONE_NUMBER_ID` / `WHATSAPP_ACCESS_TOKEN` (or the
+  Supabase keys): 503 `whatsapp_not_configured`. Bad phone number: 400
+  `invalid_phone`. Meta rejecting the send (e.g. the number is not on
+  WhatsApp): 502 `whatsapp_send_failed`.
+
+### `POST /api/whatsapp-verify-code`
+"Sign in with WhatsApp", step 2. Body `{ phone, code }`.
+- Verifies the 6-digit code (single-use, 10-minute expiry, 5 attempts —
+  after 5 wrong guesses the code is locked). On success, finds the
+  Supabase user linked by `profiles.phone` (or by the synthetic email
+  `whatsapp_<digits>@whatsapp.pickup-trucks-usa.local`), or creates one
+  (email confirmed, random password the user never sees) and links the
+  profile. Returns `{ user, session }` in the same shape as
+  `POST /api/auth` login.
+- Wrong, expired, reused or over-attempted code: 401
+  `whatsapp_code_invalid` (the message never says which one, so a code
+  cannot be probed). Without the WhatsApp credentials (or the Supabase
+  keys): 503 `whatsapp_not_configured`. The access token and the code
+  never leave the server.
+- Only works on Vercel — GitHub Pages has no API, so the button there
+  says it is not turned on yet.
 
 ### `GET /api/saved` · `POST /api/saved` · `DELETE /api/saved`
 Requires `Authorization: Bearer <access_token>`. The user's saved trucks,
@@ -124,5 +164,9 @@ owner creates a free Tidio account and pastes it in.
 Every error is JSON: `{ error: "<code>", message: "<plain words>" }`.
 Common codes: `backend_not_configured` (503 — set the env vars),
 `telegram_not_configured` (503 — set `TELEGRAM_BOT_TOKEN`),
-`unauthorized` (401 — log in), `forbidden` (403 — admin only),
-`method_not_allowed` (405), `invalid_*` (400 — bad input).
+`whatsapp_not_configured` (503 — set `WHATSAPP_PHONE_NUMBER_ID` and
+`WHATSAPP_ACCESS_TOKEN`), `whatsapp_code_invalid` (401 — wrong, expired,
+reused or over-attempted WhatsApp code), `rate_limited` (429 — too many
+WhatsApp codes sent to one number), `unauthorized` (401 — log in),
+`forbidden` (403 — admin only), `method_not_allowed` (405),
+`invalid_*` (400 — bad input).

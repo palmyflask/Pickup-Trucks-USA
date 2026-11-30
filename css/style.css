@@ -179,6 +179,24 @@
 .gate .telegram-btn:disabled{opacity:.55;cursor:default}
 .gate .telegram-btn svg{flex:none}
 .gate .telegram-note{color:var(--muted);font-size:.85rem;text-align:center;margin:0}
+.gate .whatsapp-wrap{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
+.gate .whatsapp-box{display:flex;flex-direction:column;gap:10px}
+.gate .whatsapp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;margin:0 auto;background:#25D366;color:#fff;border:0;border-radius:10px;font:inherit;font-weight:700;padding:13px;min-height:2.8rem;cursor:pointer}
+.gate .whatsapp-btn:disabled{opacity:.55;cursor:default}
+.gate .whatsapp-btn svg{flex:none}
+.gate .whatsapp-note{color:var(--muted);font-size:.85rem;text-align:center;margin:0}
+.gate .whatsapp-box label{display:block;font-weight:600;margin:4px 0 0;text-align:left}
+.gate .whatsapp-box input[type="tel"],.gate .whatsapp-box input[type="text"]{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit}
+.gate .whatsapp-box input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.gate .whatsapp-box .btn-primary{margin-top:6px}
+.gate .whatsapp-code{letter-spacing:.35em;text-align:center;font-size:1.2rem}
+.gate .whatsapp-sent-note{color:var(--muted);margin:0;text-align:left}
+.gate .whatsapp-status{border-radius:10px;padding:12px 14px;margin:0;font-weight:600;text-align:left}
+.gate .whatsapp-status.err{background:var(--danger-bg);color:var(--danger-ink)}
+.gate .whatsapp-status.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.gate .whatsapp-status.info{background:var(--accent-soft);color:var(--accent)}
+.gate .whatsapp-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.gate .linklike{background:none;border:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;padding:6px}
 .gate-error{background:var(--danger-bg);color:var(--danger-ink);border-radius:10px;padding:12px 14px;margin-top:16px;font-weight:600;text-align:left}
 .gate-note{color:var(--muted);font-size:.9rem;margin:22px auto 0;max-width:480px}
 .preview-prompt{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);padding:24px;margin:28px 0 8px;text-align:center;box-shadow:var(--shadow-sm)}

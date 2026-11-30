@@ -64,6 +64,34 @@ Plus two chat features (see `api/README.md` for endpoints):
 - `backend/migrations/001-telegram-id.sql` — adds `profiles.telegram_id`
   for databases created before Telegram sign-in existed (fresh installs
   get it from `schema.sql`). Safe to re-run.
+- `api/whatsapp-send-code.js` + `api/whatsapp-verify-code.js` —
+  `POST /api/whatsapp-send-code` and `POST /api/whatsapp-verify-code`,
+  "Sign in with WhatsApp" (code sign-in): the first generates a random
+  6-digit code and sends it to the visitor in WhatsApp through Meta's
+  WhatsApp Business Cloud API; the second verifies the code and returns a
+  session in the same shape as `POST /api/auth` login. Codes are stored
+  only as SHA256 hashes in `whatsapp_codes` (single-use, 10-minute
+  expiry, 5 verify attempts, 3 sends per phone per hour). WhatsApp users
+  get a synthetic email (`whatsapp_<digits>@whatsapp.pickup-trucks-usa.local`)
+  and a fresh random password per login — WhatsApp is the login, the
+  password is never stored or shown. Returns 503 `whatsapp_not_configured`
+  without `WHATSAPP_PHONE_NUMBER_ID` / `WHATSAPP_ACCESS_TOKEN` (or the
+  Supabase keys). Codes are sent from the WhatsApp Business number
+  +1 850-716-5099.
+- `api/_whatsapp.js` — shared helpers for the two WhatsApp endpoints
+  (phone normalization, code generation/hashing, the `whatsapp_codes`
+  table, the Cloud API send, and the find-or-create user flow). Not a
+  route.
+- `backend/migrations/002-phone.sql` — adds `profiles.phone` for
+  databases created before WhatsApp sign-in existed (fresh installs get
+  it from `schema.sql`). Safe to re-run.
+- `backend/migrations/003-whatsapp-codes.sql` — adds the `whatsapp_codes`
+  table for databases created before WhatsApp sign-in existed (fresh
+  installs get it from `schema.sql`). Safe to re-run.
+- `js/whatsapp.js` — "Sign in with WhatsApp" button and code flow
+  (phone number → code in WhatsApp → verify). Green WhatsApp-style
+  button; says plainly when the WhatsApp Business details are not
+  connected yet.
 - `api/saved.js` — `GET/POST/DELETE /api/saved`, the signed-in user's saved
   items. Uses the user's token so RLS enforces ownership.
 - `api/admin.js` — `GET/POST/DELETE /api/admin`, admin-only content
@@ -98,6 +126,9 @@ Plus two chat features (see `api/README.md` for endpoints):
 | `GEMINI_API_KEY` | Google Gemini API key (free tier) | Powers the AI help desk. Get one free at **Google AI Studio** — https://aistudio.google.com/app/apikey — sign in, tap **Create API key**, copy it, add it in Vercel as `GEMINI_API_KEY` (mark **Sensitive**), then redeploy. Without it the AI help desk says plainly it is not turned on yet. The AI help desk only works on Vercel (never on GitHub Pages). |
 | `GEMINI_MODEL` | `gemini-3.8-flash` | Optional. Only change if Google renames the model. |
 | `TELEGRAM_BOT_TOKEN` | Telegram bot token from @BotFather | Powers "Sign in with Telegram" (`/api/telegram-auth`). The token is the bot's password — mark **Sensitive** in Vercel and never put it in the repo. The bot username goes in `TELEGRAM_BOT_USERNAME` at the top of `js/telegram.js` (a public name, not a secret). Without the token the endpoint returns 503 and the button stays disabled. See `backend/SETUP.md` step 9. |
+| `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp Business Phone Number ID (digits, e.g. `123456789012345`) | Powers "Sign in with WhatsApp" (`/api/whatsapp-send-code`, `/api/whatsapp-verify-code`). This is an ID, not the phone number — it must belong to the WhatsApp Business number **+1 850-716-5099**, which is the number the codes are sent from. Get it from WhatsApp Manager / Meta for Developers. Without it (or the access token) the endpoints return 503 and the button says plainly it is not turned on yet. See `backend/SETUP.md` step 10. |
+| `WHATSAPP_ACCESS_TOKEN` | WhatsApp Business permanent access token | Same as above — the token that lets the site send WhatsApp messages. Mark **Sensitive** in Vercel and never put it in the repo. |
+| `WHATSAPP_TEMPLATE_NAME` | Pre-approved WhatsApp template name (optional) | When set, codes are sent through this template (one `{{1}}` body parameter for the code) instead of a plain text message. Needed to reach people who have never messaged the business — Meta rejects plain text outside the 24-hour window. See `backend/SETUP.md` step 10. |
 
 After adding or changing env vars, redeploy in Vercel (Deployments → ⋯ → Redeploy).
 
@@ -168,6 +199,42 @@ HMAC-SHA256 hash against the bot token, finds or creates a Supabase user
 linked by `profiles.telegram_id`, and returns a session. The bot token
 never leaves the server. Telegram sign-in only works on the Vercel
 address — never on GitHub Pages, where there is no API.
+
+## Sign in with WhatsApp (code sign-in)
+
+The login and sign-up pages (and the sign-in gate) have a green **Sign
+in with WhatsApp** button. WhatsApp has no "Sign in with WhatsApp"
+widget like Telegram, so sign-in is a 6-digit code: the visitor types
+their phone number, taps **Send code via WhatsApp**, gets the code in
+WhatsApp, and types it back. It is **off by default** — no WhatsApp
+Business credentials exist yet, so the button says plainly it is not
+turned on yet and never pretends to send a code.
+
+To turn it on (see `backend/SETUP.md` step 10):
+
+1. The WhatsApp Business number is **+1 850-716-5099**. Register it in
+   the WhatsApp Business Cloud API (Meta Business Suite / Meta for
+   Developers) if it is not already.
+2. Copy the **Phone Number ID** for that number and create a **permanent
+   access token**.
+3. Add `WHATSAPP_PHONE_NUMBER_ID` and `WHATSAPP_ACCESS_TOKEN`
+   (Sensitive) in Vercel and redeploy. Optionally add
+   `WHATSAPP_TEMPLATE_NAME` for a pre-approved template, so codes reach
+   people who have never messaged the business.
+4. If the database was created before WhatsApp sign-in existed, run
+   `backend/migrations/002-phone.sql` and
+   `backend/migrations/003-whatsapp-codes.sql` in the Supabase SQL Editor.
+
+How it works: the browser posts the phone number to
+`POST /api/whatsapp-send-code`, which generates a random 6-digit code,
+stores only its SHA256 hash in `whatsapp_codes` (10-minute expiry,
+single-use, 5 verify attempts, 3 sends per phone per hour), and sends it
+through Meta's WhatsApp Business Cloud API. The browser then posts the
+code to `POST /api/whatsapp-verify-code`, which checks the hash, finds or
+creates a Supabase user linked by `profiles.phone`, and returns a
+session. The code itself is never stored, returned, or logged, and the
+access token never leaves the server. WhatsApp sign-in only works on the
+Vercel address — never on GitHub Pages, where there is no API.
 
 ## What is NOT built yet
 

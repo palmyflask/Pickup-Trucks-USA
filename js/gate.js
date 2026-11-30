@@ -115,6 +115,9 @@
     var tw = el('div', 'telegram-wrap');
     tw.id = 'gateTelegramWrap';
     card.appendChild(tw);
+    var wa = el('div', 'whatsapp-wrap');
+    wa.id = 'gateWhatsAppWrap';
+    card.appendChild(wa);
     var err = el('div', 'gate-error');
     err.id = 'gateError';
     err.hidden = true;
@@ -150,6 +153,24 @@
     if (window.PTUTelegram && window.PTUAuth) {
       PTUAuth.getConfig().then(function (cfg) {
         PTUTelegram.init('gateTelegramWrap', {
+          backendReady: cfg.configured,
+          redirect: window.location.href,
+          onError: function (text) {
+            var e = document.getElementById('gateError');
+            if (e) {
+              e.hidden = false;
+              e.textContent = text;
+            }
+          }
+        });
+      });
+    }
+    // Real WhatsApp code sign-in, in place on the gate too. (Falls back
+    // to an honest disabled note when the login system / WhatsApp
+    // Business details are not connected yet.)
+    if (window.PTUWhatsApp && window.PTUAuth) {
+      PTUAuth.getConfig().then(function (cfg) {
+        PTUWhatsApp.init('gateWhatsAppWrap', {
           backendReady: cfg.configured,
           redirect: window.location.href,
           onError: function (text) {

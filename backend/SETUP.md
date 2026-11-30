@@ -144,6 +144,60 @@ connected, so it never pretends to work.
       land on **My Account**. The first Telegram sign-in creates the
       account; later ones sign into the same account.
 
+## 10. Turn on "Sign in with WhatsApp" (code sign-in)
+
+WhatsApp has no "Sign in with WhatsApp" button like Telegram, so sign-in
+is a 6-digit code: the visitor types their phone number, the site sends
+them a code in WhatsApp, and they type the code back to sign in. The
+login and sign-up pages (and the sign-in gate on the full-site pages)
+have a green **Sign in with WhatsApp** button for this. Until the
+WhatsApp Business details below are added, the button says plainly that
+WhatsApp sign-in is not turned on yet — it never pretends to send a code.
+
+The codes are sent from your WhatsApp Business number **+1 850-716-5099**.
+That is the sender — the Phone Number ID you copy below must belong to
+that number, so the codes arrive from the business number you already use.
+
+- [ ] On your phone or computer, open **Meta Business Suite** (or
+      **Meta for Developers** → **My Apps**) and open the WhatsApp
+      Business setup for the business that owns **+1 850-716-5099**.
+      (If the number is not registered in the WhatsApp Business Cloud
+      API yet, register it there first — Meta walks through phone
+      verification for that number.)
+- [ ] In the WhatsApp Business settings, copy the **Phone Number ID** for
+      **+1 850-716-5099** (a number like `123456789012345` — this is an ID,
+      not the phone number itself).
+- [ ] Create a **permanent access token** for the app (Meta for Developers
+      → your app → **WhatsApp** → **API Setup**, or a System User token
+      in Business Settings). Copy the token. **Keep it private** — it is
+      the password that lets the site send WhatsApp messages.
+- [ ] In Vercel, open project **pickup-trucks-usa** → **Settings** →
+      **Environment Variables** and add:
+  - `WHATSAPP_PHONE_NUMBER_ID` → the Phone Number ID from above
+  - `WHATSAPP_ACCESS_TOKEN` → the permanent access token (tick **Sensitive**)
+- [ ] If you already ran `backend/schema.sql` before WhatsApp sign-in was
+      added, run these two extra queries in the Supabase SQL Editor
+      (fresh installs already have them from `schema.sql`):
+  - Open `backend/migrations/002-phone.sql` in GitHub, copy it, paste
+    it into a **New query** and tap **Run**.
+  - Open `backend/migrations/003-whatsapp-codes.sql` in GitHub, copy
+    it, paste it into a **New query** and tap **Run**.
+- [ ] Go to **Deployments**, tap the latest deployment's **⋯** menu →
+      **Redeploy**.
+- [ ] Open **https://pickup-trucks-usa.vercel.app/pages/login.html** — tap
+      **Sign in with WhatsApp**, type a phone number, tap **Send code
+      via WhatsApp**, and the code should arrive in WhatsApp. Type it in
+      and you should land on **My Account**. The first WhatsApp sign-in
+      creates the account; later ones sign into the same account.
+- [ ] If the code never arrives: Meta only lets a business send a plain
+      text message to someone who has messaged the business in the last
+      24 hours. To reach anyone, create a pre-approved **utility**
+      template in WhatsApp Manager with one `{{1}}` in the body (for the
+      code), then add one more Vercel env var,
+      `WHATSAPP_TEMPLATE_NAME` → the template's name, and redeploy. The
+      site then sends the code through that template instead of a plain
+      text message.
+
 ## If something does not work
 
 - Login page says "not turned on yet" → the Vercel env vars are missing or
@@ -172,3 +226,14 @@ connected, so it never pretends to work.
 - Telegram sign-in says "not turned on yet" after tapping the button →
   `TELEGRAM_BOT_TOKEN` from step 9 is missing in Vercel, or the redeploy
   after adding it did not happen.
+- WhatsApp button says "not turned on yet" → `WHATSAPP_PHONE_NUMBER_ID`
+  or `WHATSAPP_ACCESS_TOKEN` from step 10 is missing in Vercel, or the
+  redeploy after adding them did not happen. The button never fakes a
+  sent code.
+- WhatsApp code never arrives → the number may not be on WhatsApp, or
+  Meta blocked the plain text message (see the template note at the end
+  of step 10). Check the number, and use a pre-approved template if the
+  person has never messaged the business.
+- WhatsApp code says "wrong or has expired" → codes live 10 minutes and
+  are single-use; tap **Send a new code** for a fresh one. Five wrong
+  guesses lock that code — ask for a new one.

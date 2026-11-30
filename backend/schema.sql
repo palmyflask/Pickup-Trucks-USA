@@ -37,6 +37,7 @@ create table if not exists public.profiles (
   email text not null,
   display_name text,
   telegram_id bigint unique,
+  phone text unique,
   is_admin boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -231,6 +232,23 @@ create table if not exists public.support_messages (
 create index if not exists support_messages_status_idx on public.support_messages (status);
 create index if not exists support_messages_created_idx on public.support_messages (created_at);
 
+-- ---------- whatsapp codes (WhatsApp code sign-in) ----------
+-- One-time 6-digit codes, stored only as SHA256 hashes. A code is
+-- single-use (used = true once verified), expires after 10 minutes, and
+-- allows 5 verify attempts. No public policies below: only the service
+-- role key (the server) can read or write this table — the browser never
+-- touches it.
+create table if not exists public.whatsapp_codes (
+  id uuid primary key default gen_random_uuid(),
+  phone text not null,
+  code_hash text not null,
+  expires_at timestamptz not null,
+  attempts integer not null default 0,
+  used boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists whatsapp_codes_phone_idx on public.whatsapp_codes (phone);
+
 -- ============================================================================
 -- Row Level Security
 -- ============================================================================
@@ -247,6 +265,7 @@ alter table public.saved_builds enable row level security;
 alter table public.favorites enable row level security;
 alter table public.chat_messages enable row level security;
 alter table public.support_messages enable row level security;
+alter table public.whatsapp_codes enable row level security;
 
 -- profiles: read your own row (or any row if you are an admin); update your own.
 create policy "profiles: read own or admin"
