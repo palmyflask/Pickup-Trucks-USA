@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Admin — Pickup Trucks USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a class="brand" href="../index.html">Pickup Trucks USA</a>
+    <span class="spacer"></span>
+    <a href="../index.html">← Back to trucks</a>
+    <a href="../pages/account.html">My Account</a>
+  </nav>
+</div>
+
+<main class="wrap" style="padding:36px 18px 60px">
+  <div class="sec-head"><h2><span class="bar">/</span> Admin dashboard</h2></div>
+  <p class="sec-sub">Manage the site's content: trucks, manufacturers, colors, wheels, videos and gallery. Only admins can open this page.</p>
+
+  <div id="notice" class="auth-msg info" hidden></div>
+
+  <div id="dashboard" hidden>
+    <div class="admin-tabs" id="tabs" role="group" aria-label="Content tables"></div>
+    <p class="sec-sub" id="tableNote"></p>
+    <div style="overflow-x:auto">
+      <table class="admin-table" id="dataTable">
+        <thead><tr id="headRow"></tr></thead>
+        <tbody id="bodyRows"></tbody>
+      </table>
+    </div>
+    <p class="sec-sub" style="margin-top:18px">View-only for now. Editing forms (add / edit / approve colors) come next — nothing here pretends to save changes yet.</p>
+  </div>
+</main>
+
+<script src="../js/auth.js"></script>
+<script>
+(function () {
+  var notice = document.getElementById('notice');
+  var dashboard = document.getElementById('dashboard');
+  var tabs = document.getElementById('tabs');
+  var headRow = document.getElementById('headRow');
+  var bodyRows = document.getElementById('bodyRows');
+  var tableNote = document.getElementById('tableNote');
+
+  var TABLES = ['trucks', 'manufacturers', 'colors', 'wheels', 'videos', 'gallery_items'];
+  var LABELS = { trucks: 'Trucks', manufacturers: 'Manufacturers', colors: 'Colors', wheels: 'Wheels', videos: 'Videos', gallery_items: 'Gallery' };
+  var COLUMNS = {
+    trucks: ['name', 'brand', 'cls', 'fuel', 'tow', 'payload', 'verified'],
+    manufacturers: ['name', 'tag', 'models'],
+    colors: ['color_name', 'model', 'year', 'paint_code', 'status'],
+    wheels: ['name', 'brand', 'diameter_min', 'diameter_max', 'finish', 'verified'],
+    videos: ['title', 'source', 'youtube_url'],
+    gallery_items: ['title', 'category', 'caption'],
+  };
+
+  var cache = {};
+
+  function showNotice(text, kind) {
+    notice.hidden = false;
+    notice.textContent = text;
+    notice.className = 'auth-msg ' + (kind || 'info');
+  }
+
+  function esc(v) {
+    if (v === null || v === undefined) return '—';
+    return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderTable(table, rows) {
+    var cols = COLUMNS[table] || Object.keys(rows[0] || {});
+    headRow.innerHTML = cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('');
+    if (!rows.length) {
+      bodyRows.innerHTML = '<tr><td colspan="' + cols.length + '">No rows yet.</td></tr>';
+      return;
+    }
+    bodyRows.innerHTML = rows.map(function (r) {
+      return '<tr>' + cols.map(function (c) {
+        var v = r[c];
+        if (c === 'verified') v = v ? '<span class="pill-verified">verified</span>' : '<span class="pill-unverified">unverified</span>';
+        else if (c === 'status') v = v === 'verified' ? '<span class="pill-verified">verified</span>' : '<span class="pill-unverified">unverified</span>';
+        else v = esc(v);
+        return '<td>' + v + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+  }
+
+  function showTable(table) {
+    tabs.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.table === table ? 'true' : 'false');
+    });
+    var rows = cache[table] || [];
+    tableNote.textContent = rows.length + ' row' + (rows.length === 1 ? '' : 's') + ' in ' + (LABELS[table] || table) + '.';
+    renderTable(table, rows);
+  }
+
+  PTUAuth.getConfig().then(function (cfg) {
+    if (!cfg.configured) {
+      showNotice('The backend is not connected yet — the site owner still needs to create the Supabase project and add the keys in Vercel (see backend/SETUP.md). The admin dashboard cannot load until then.', 'info');
+      return;
+    }
+    PTUAuth.getUser().then(function (user) {
+      if (!user) {
+        window.location.href = '../pages/login.html';
+        return;
+      }
+      PTUAuth.isAdmin().then(function (admin) {
+        if (!admin) {
+          showNotice('Not authorized — this page is for admins only. Your account (' + (user.email || user.id) + ') is not an admin. The site owner can make you one with one SQL line (see backend/SETUP.md, step 6).', 'err');
+          return;
+        }
+        dashboard.hidden = false;
+        TABLES.forEach(function (t) {
+          var b = document.createElement('button');
+          b.textContent = LABELS[t];
+          b.dataset.table = t;
+          b.setAttribute('aria-pressed', 'false');
+          b.addEventListener('click', function () { showTable(t); });
+          tabs.appendChild(b);
+        });
+        PTUAuth.api('/api/admin').then(function (r) {
+          if (!r.ok) {
+            showNotice('Could not load content: ' + ((r.data && r.data.message) || 'admin service unavailable.'), 'err');
+            return;
+          }
+          cache = r.data.rows || {};
+          showTable('trucks');
+        });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

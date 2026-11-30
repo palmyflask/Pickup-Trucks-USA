@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>My Account — Pickup Trucks USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a class="brand" href="../index.html">Pickup Trucks USA</a>
+    <span class="spacer"></span>
+    <a href="../index.html">← Back to trucks</a>
+    <a href="#" id="logoutLink">Log out</a>
+  </nav>
+</div>
+
+<main class="wrap auth-page">
+  <div id="loading" class="auth-card">
+    <h1>My Account</h1>
+    <p class="sub">Loading your account…</p>
+  </div>
+
+  <div id="account" hidden>
+    <div class="auth-card" style="max-width:820px">
+      <h1>My Account</h1>
+      <p class="sub" id="userLine"></p>
+      <p id="adminLine" class="sub" hidden><a href="../admin/index.html">Open the admin dashboard →</a></p>
+      <button class="btn-primary" type="button" id="logoutBtn" style="max-width:220px">Log out</button>
+    </div>
+
+    <section style="padding-top:28px">
+      <div class="sec-head"><h2><span class="bar">/</span> Saved trucks</h2></div>
+      <div id="savedTrucks" class="saved-list"></div>
+    </section>
+
+    <section style="padding-top:28px">
+      <div class="sec-head"><h2><span class="bar">/</span> Saved comparisons</h2></div>
+      <div id="savedComparisons" class="saved-list"></div>
+    </section>
+
+    <section style="padding-top:28px">
+      <div class="sec-head"><h2><span class="bar">/</span> Saved builds</h2></div>
+      <div id="savedBuilds" class="saved-list"></div>
+    </section>
+
+    <section style="padding-top:28px">
+      <div class="sec-head"><h2><span class="bar">/</span> Favorites</h2></div>
+      <div id="favorites" class="saved-list"></div>
+    </section>
+  </div>
+</main>
+
+<script src="../js/auth.js"></script>
+<script>
+(function () {
+  var loading = document.getElementById('loading');
+  var account = document.getElementById('account');
+
+  function empty(el, text) {
+    el.innerHTML = '<div class="saved-item"><span>' + text + '</span></div>';
+  }
+
+  function truckName(t) {
+    if (!t) return 'Truck';
+    return (t.trucks && t.trucks.name) || t.name || 'Truck';
+  }
+
+  function logout() {
+    PTUAuth.signOut();
+    window.location.href = 'login.html';
+  }
+  document.getElementById('logoutBtn').addEventListener('click', logout);
+  document.getElementById('logoutLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    logout();
+  });
+
+  PTUAuth.getUser().then(function (user) {
+    if (!user) {
+      // Not signed in — go log in. (No fake account shown.)
+      window.location.href = 'login.html';
+      return;
+    }
+    loading.hidden = true;
+    account.hidden = false;
+    document.getElementById('userLine').textContent = 'Signed in as ' + (user.email || user.id);
+
+    PTUAuth.isAdmin().then(function (admin) {
+      if (admin) document.getElementById('adminLine').hidden = false;
+    });
+
+    PTUAuth.api('/api/saved').then(function (r) {
+      var d = r.data || {};
+      var st = document.getElementById('savedTrucks');
+      var sc = document.getElementById('savedComparisons');
+      var sb = document.getElementById('savedBuilds');
+      var fv = document.getElementById('favorites');
+
+      if (!r.ok) {
+        empty(st, 'Could not load saved items right now.');
+        empty(sc, '');
+        empty(sb, '');
+        empty(fv, '');
+        return;
+      }
+
+      if (!d.saved_trucks || !d.saved_trucks.length) {
+        empty(st, 'No trucks saved yet. Save trucks from the homepage to see them here.');
+      } else {
+        st.innerHTML = d.saved_trucks.map(function (t) {
+          return '<div class="saved-item"><div><b>' + truckName(t) + '</b><br><span>' + ((t.trucks && t.trucks.brand) || '') + ' · ' + ((t.trucks && t.trucks.cls) || '') + '</span></div></div>';
+        }).join('');
+      }
+
+      if (!d.saved_comparisons || !d.saved_comparisons.length) {
+        empty(sc, 'No comparisons saved yet.');
+      } else {
+        sc.innerHTML = d.saved_comparisons.map(function (c) {
+          return '<div class="saved-item"><div><b>' + (c.name || 'Comparison') + '</b><br><span>' + (c.truck_ids || []).length + ' trucks</span></div></div>';
+        }).join('');
+      }
+
+      if (!d.saved_builds || !d.saved_builds.length) {
+        empty(sb, 'No builds saved yet. The truck builder is coming in a later phase.');
+      } else {
+        sb.innerHTML = d.saved_builds.map(function (b) {
+          return '<div class="saved-item"><div><b>' + (b.name || 'Build') + '</b><br><span>' + truckName(b) + '</span></div></div>';
+        }).join('');
+      }
+
+      if (!d.favorites || !d.favorites.length) {
+        empty(fv, 'No favorites yet.');
+      } else {
+        fv.innerHTML = d.favorites.map(function (f) {
+          return '<div class="saved-item"><div><b>' + f.item_type + '</b><br><span>' + f.item_id + '</span></div></div>';
+        }).join('');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

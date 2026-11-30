@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Log in — Pickup Trucks USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a class="brand" href="../index.html">Pickup Trucks USA</a>
+    <span class="spacer"></span>
+    <a href="../index.html">← Back to trucks</a>
+  </nav>
+</div>
+
+<main class="wrap auth-page">
+  <div class="auth-card">
+    <h1>Log in</h1>
+    <p class="sub">Sign in to see your saved trucks, comparisons and builds.</p>
+    <div id="backendNotice" class="auth-msg info" hidden></div>
+    <form id="loginForm" novalidate>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required />
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required />
+      <button class="btn-primary" type="submit" id="submitBtn">Log in</button>
+    </form>
+    <div id="msg" class="auth-msg err" hidden></div>
+    <p class="auth-alt">No account yet? <a href="signup.html">Create one</a></p>
+  </div>
+</main>
+
+<script src="../js/auth.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('loginForm');
+  var msg = document.getElementById('msg');
+  var notice = document.getElementById('backendNotice');
+  var btn = document.getElementById('submitBtn');
+
+  function show(el, text, kind) {
+    el.hidden = false;
+    el.textContent = text;
+    el.className = 'auth-msg ' + (kind || 'err');
+  }
+
+  // If the backend is not set up yet, say so plainly instead of faking a login.
+  PTUAuth.getConfig().then(function (cfg) {
+    if (!cfg.configured) {
+      show(notice, 'Logins are not turned on yet — the site owner still needs to connect the database (see backend/SETUP.md). This form will not work until then.', 'info');
+      btn.disabled = true;
+    }
+  });
+
+  // Already signed in? Go straight to the account page.
+  PTUAuth.getUser().then(function (user) {
+    if (user) window.location.href = 'account.html';
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.hidden = true;
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    if (!email || !password) { show(msg, 'Enter your email and password.'); return; }
+    btn.disabled = true;
+    btn.textContent = 'Logging in…';
+    PTUAuth.signIn(email, password).then(function (r) {
+      btn.disabled = false;
+      btn.textContent = 'Log in';
+      if (!r.ok) { show(msg, r.message || 'Login failed.'); return; }
+      window.location.href = 'account.html';
+    });
+  });
+})();
+</script>
+</body>
+</html>

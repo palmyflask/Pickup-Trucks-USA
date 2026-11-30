@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Create an account — Pickup Trucks USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a class="brand" href="../index.html">Pickup Trucks USA</a>
+    <span class="spacer"></span>
+    <a href="../index.html">← Back to trucks</a>
+  </nav>
+</div>
+
+<main class="wrap auth-page">
+  <div class="auth-card">
+    <h1>Create an account</h1>
+    <p class="sub">Save trucks, comparisons and builds — free, and your password is stored securely, never in plain text.</p>
+    <div id="backendNotice" class="auth-msg info" hidden></div>
+    <form id="signupForm" novalidate>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required />
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="new-password" required />
+      <p class="sub" style="margin:8px 0 0">At least 6 characters.</p>
+      <button class="btn-primary" type="submit" id="submitBtn">Create account</button>
+    </form>
+    <div id="msg" class="auth-msg err" hidden></div>
+    <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+  </div>
+</main>
+
+<script src="../js/auth.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('signupForm');
+  var msg = document.getElementById('msg');
+  var notice = document.getElementById('backendNotice');
+  var btn = document.getElementById('submitBtn');
+
+  function show(el, text, kind) {
+    el.hidden = false;
+    el.textContent = text;
+    el.className = 'auth-msg ' + (kind || 'err');
+  }
+
+  // If the backend is not set up yet, say so plainly instead of faking a sign-up.
+  PTUAuth.getConfig().then(function (cfg) {
+    if (!cfg.configured) {
+      show(notice, 'Accounts are not turned on yet — the site owner still needs to connect the database (see backend/SETUP.md). This form will not work until then.', 'info');
+      btn.disabled = true;
+    }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.hidden = true;
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    if (!email || !password) { show(msg, 'Enter an email and a password.'); return; }
+    if (password.length < 6) { show(msg, 'Password must be at least 6 characters.'); return; }
+    btn.disabled = true;
+    btn.textContent = 'Creating…';
+    PTUAuth.signUp(email, password).then(function (r) {
+      btn.disabled = false;
+      btn.textContent = 'Create account';
+      if (!r.ok) { show(msg, r.message || 'Sign-up failed.'); return; }
+      if (r.needs_confirmation) {
+        show(msg, r.message || 'Account created. Check your email for a confirmation link, then log in.', 'ok');
+        return;
+      }
+      window.location.href = 'account.html';
+    });
+  });
+})();
+</script>
+</body>
+</html>
