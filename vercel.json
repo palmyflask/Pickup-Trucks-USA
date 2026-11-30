@@ -1,1 +1,1 @@
-{"functions":{"api/helpdesk.js":{"includeFiles":["data/trucks.json","data/manufacturers.json"]},"api/trucks.js":{"includeFiles":"data/trucks.json"}}}
+{"functions":{"api/helpdesk.js":{"includeFiles":"data/*.json"},"api/trucks.js":{"includeFiles":"data/trucks.json"}}}
