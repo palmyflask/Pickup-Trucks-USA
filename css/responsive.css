@@ -5,14 +5,14 @@
 
 /* ================= Desktop: min-width 1024px ================= */
 @media (min-width:1024px){
-  /* Full horizontal nav */
+  /* Full horizontal nav (wraps to a second row when needed) */
   .menu-btn{display:none}
   .site-nav{display:flex}
   .site-header-inner{gap:12px}
   .nav-link{padding:10px 8px;font-size:.88rem}
 
   /* Premium showroom: wide hero, stats in a row */
-  .hero-inner{padding:72px 0 54px}
+  .hero-inner{padding:96px 0 72px}
   .hero-stats{flex-wrap:nowrap}
 
   /* Truck grid: 3 columns. Brands: 4 columns. Size classes: 5 in a row. */
@@ -22,7 +22,7 @@
 
   /* Buying guide + history side by side */
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;align-items:start}
-  .duo section{padding-top:44px}
+  .duo section{padding-top:var(--section-pad)}
 }
 
 /* ================= Tablet + mobile: max-width 1023px =================
@@ -40,7 +40,7 @@
   }
   .site-nav.open .nav-link{display:block;padding:12px 18px;min-height:var(--tap);border-radius:0}
   .site-nav.open .nav-link:hover{background:var(--chip)}
-  .site-nav.open .auth-link{margin-left:0;padding:12px 18px;min-height:var(--tap)}
+  .site-nav.open .auth-link{margin-left:0;padding:12px 18px;min-height:var(--tap);border:0;border-radius:0;text-align:left}
 }
 
 /* ================= Tablet: 641px–1023px ================= */
@@ -51,7 +51,7 @@
   #classes .cols{grid-template-columns:repeat(2,1fr)}
 
   /* Hero stacks gracefully */
-  .hero-inner{padding:52px 0 40px}
+  .hero-inner{padding:64px 0 48px}
   .hero p.lede{max-width:560px}
 
   /* Footer: two columns */
@@ -63,13 +63,15 @@
   html,body{overflow-x:clip}
 
   /* Hero stacks: image, heading, stats — stats become a 2-column grid */
-  .hero-inner{padding:40px 0 32px}
+  .hero-inner{padding:52px 0 40px}
   .hero p.lede{max-width:none}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .btn-primary,.btn-ghost{width:100%}
   .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .hstat{padding:10px 12px}
   .hstat b{font-size:1.35rem}
 
-  section{padding:32px 0 8px}
+  section{padding:44px 0 8px}
   .sec-sub{margin-bottom:16px}
 
   /* Toolbar: search full width, pills scroll horizontally, sort below */

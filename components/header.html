@@ -3,10 +3,8 @@
      relative paths: "css/..." from the root, "../css/..." from pages/ or
      admin/). Do NOT load it with fetch() — fetch fails on file:// and the
      site must keep working on GitHub Pages.
-     Nav links point at homepage section anchors until their pages are built
-     in Phase 4: Trucks/Compare/Gallery -> #lineup, Manufacturers/Color
-     Vault -> #brands, Customization -> #guide, Videos/Contact -> #featured,
-     About -> #history. The hamburger button is wired by js/nav.js. -->
+     Nav links point at the real pages (pages/*.html from the root).
+     The hamburger button is wired by js/nav.js. -->
 <header class="site-header">
   <div class="wrap site-header-inner">
     <a class="wordmark" href="index.html">Pickup Trucks <span>USA</span></a>
@@ -19,6 +17,10 @@
       <a class="nav-link" href="pages/color-vault.html">Color Vault</a>
       <a class="nav-link" href="pages/videos.html">Videos</a>
       <a class="nav-link" href="pages/gallery.html">Gallery</a>
+      <a class="nav-link" href="pages/wheels.html">Wheels</a>
+      <a class="nav-link" href="pages/pickup-trucks.html">Pickup Trucks</a>
+      <a class="nav-link" href="pages/custom-beds.html">Custom Beds</a>
+      <a class="nav-link" href="pages/trailers.html">Trailers</a>
       <a class="nav-link" href="pages/about.html">About</a>
       <a class="nav-link" href="pages/contact.html">Contact</a>
       <a class="auth-link" id="authLink" href="pages/login.html">Log in</a>

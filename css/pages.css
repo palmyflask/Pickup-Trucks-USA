@@ -1,13 +1,15 @@
-/* Pickup Trucks USA — sub-page styles (Phase 4).
+/* Pickup Trucks USA — sub-page styles.
    Shared with the homepage tokens in css/variables.css and base rules in
    css/style.css. Responsive overrides live in css/responsive.css. */
 
 /* ---------- Sub-page hero ---------- */
-.page-hero{background:var(--navy);color:#fff;padding:34px 0 30px}
+.page-hero{background:linear-gradient(180deg,#0d1524 0%,#0a0c0f 100%);color:#fff;padding:48px 0 40px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.page-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 260px at 88% 0%,rgba(139,92,246,.16),transparent 60%),radial-gradient(600px 220px at 8% 0%,rgba(91,140,255,.13),transparent 60%);pointer-events:none}
+.page-hero .wrap{position:relative}
 .page-hero h1{font-size:clamp(2rem,5vw,3rem);text-transform:uppercase;margin:0 0 8px;line-height:1.02}
-.page-hero p{margin:0;color:#cfd4da;max-width:720px}
+.page-hero p{margin:0;color:#c6cdd6;max-width:720px}
 .page-hero .crumbs{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:#9fb0c3;margin-bottom:10px}
-.page-hero .crumbs a{color:#f0915f;text-decoration:none;font-weight:700}
+.page-hero .crumbs a{color:#8fb0ff;text-decoration:none;font-weight:700}
 .page-hero .crumbs a:hover{text-decoration:underline}
 
 /* ---------- Detail dialog (trucks.html) ---------- */
@@ -16,32 +18,32 @@
 .detail-head .dtitle h2{margin:0}
 .detail-head .dtitle .brandline{color:var(--muted);font-size:.88rem;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
 .detail-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
-.detail-specs .spec{background:var(--surface2);border-radius:10px;padding:12px 14px}
-.detail-specs .spec b{font-family:"Barlow Condensed",sans-serif;font-size:1.4rem;display:block;line-height:1.1}
+.detail-specs .spec{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.detail-specs .spec b{font-family:var(--font-display);font-size:1.4rem;display:block;line-height:1.1}
 .detail-specs .spec span{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .spec-note{color:var(--muted);font-size:.92rem;border-left:3px solid var(--accent);padding-left:12px}
 
 /* ---------- Compare page ---------- */
 .pick-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:16px 0}
-.pick{ display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink);text-align:left;width:100%}
-.pick:hover{border-color:var(--accent)}
+.pick{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink);text-align:left;width:100%;transition:border-color .18s,background .18s}
+.pick:hover{border-color:var(--line-strong)}
 .pick[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .pick input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto}
 .pick .pname{font-weight:700}
 .pick .pmeta{color:var(--muted);font-size:.88rem}
 .pick-count{color:var(--muted);font-weight:600}
 .compare-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
-.compare-actions button{background:var(--accent);color:#fff;border:0;border-radius:9px;font:inherit;font-weight:700;padding:12px 22px;cursor:pointer;min-height:2.8rem}
+.compare-actions button{background:var(--accent-grad);color:#fff;border:0;border-radius:9px;font:inherit;font-weight:700;padding:12px 22px;cursor:pointer;min-height:2.8rem}
 .compare-actions button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .compare-actions button:disabled{opacity:.45;cursor:default}
 
 /* ---------- Customization planner ---------- */
 .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .plan-field{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.plan-field label{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.plan-field label{display:block;font-family:var(--font-display);font-size:1.25rem;text-transform:uppercase;font-weight:700;margin-bottom:8px}
 .plan-field select{width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
 .plan-field p{color:var(--muted);margin:10px 0 0;font-size:.95rem}
-.plan-summary{background:var(--navy);color:#fff;border-radius:16px;padding:24px;margin-top:20px}
+.plan-summary{background:linear-gradient(135deg,#0d1524 0%,#1a1433 60%,#0d1524 100%);color:#fff;border:1px solid rgba(139,92,246,.28);border-radius:16px;padding:24px;margin-top:20px}
 .plan-summary h3{margin:0 0 10px;text-transform:uppercase;font-size:1.6rem}
 .plan-summary ul{margin:0;padding-left:20px;color:#dfe4ea}
 .plan-summary .plan-note{color:#9fb0c3;font-size:.9rem;margin:12px 0 0}
@@ -50,9 +52,10 @@
 .vault-banner{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;margin-bottom:22px}
 .vault-banner b{color:var(--accent)}
 .pill-verified{display:inline-block;background:var(--ev-bg);color:var(--ev-ink);border-radius:6px;padding:2px 10px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.pill-unverified{display:inline-block;background:var(--chip);color:var(--muted);border-radius:6px;padding:2px 10px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.pill-unverified{display:inline-block;background:var(--chip);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.color-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.color-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.color-card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:var(--shadow)}
 .color-card .swatch{height:54px;border-radius:8px;margin-bottom:10px;border:1px solid var(--line)}
 .color-card h3{margin:0 0 4px;font-size:1.25rem;text-transform:uppercase}
 .color-card p{margin:2px 0;color:var(--muted);font-size:.92rem}
@@ -60,7 +63,8 @@
 
 /* ---------- Videos ---------- */
 .video-list{display:grid;gap:12px}
-.video-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.video-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.video-item:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow)}
 .video-item h3{margin:0 0 4px;font-size:1.3rem}
 .video-item p{margin:0;color:var(--muted)}
 .video-item .vmeta{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
@@ -69,7 +73,8 @@
 .gal-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .gal-item{border:0;padding:0;background:none;cursor:zoom-in;text-align:left;font:inherit;color:var(--ink)}
-.gal-item img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.gal-item img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;transition:transform .35s ease,box-shadow .22s}
+.gal-item:hover img{transform:scale(1.02);box-shadow:var(--shadow)}
 .gal-item .cap{margin-top:8px;font-weight:600}
 .gal-item .sub{color:var(--muted);font-size:.88rem}
 
@@ -83,3 +88,17 @@
 /* ---------- Manufacturers ---------- */
 a.brand{text-decoration:none;display:block}
 a.brand .models{color:var(--ink)}
+
+/* ---------- New guide pages (wheels / custom beds / trailers) ---------- */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.guide-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.guide-card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+.guide-card h3{margin:0 0 8px;font-size:1.35rem;text-transform:uppercase}
+.guide-card p{margin:0;color:var(--muted)}
+.guide-card p + p{margin-top:8px}
+.guide-card ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.guide-card li{margin-bottom:4px}
+.guide-card .tagline{font-family:var(--font-display);font-size:1.1rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);font-weight:700;margin-bottom:6px}
+.class-band{margin-top:8px}
+.class-band h3{margin:0 0 4px}
+.class-band p{margin:0 0 16px;color:var(--muted)}

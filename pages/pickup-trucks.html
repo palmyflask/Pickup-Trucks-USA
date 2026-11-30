@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Pickup Trucks — Pickup Trucks USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="wordmark" href="../index.html">Pickup Trucks <span>USA</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span class="bars" aria-hidden="true">☰</span> <span>Menu</span></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a class="nav-link" href="trucks.html">Trucks</a>
+      <a class="nav-link" href="manufacturers.html">Manufacturers</a>
+      <a class="nav-link" href="compare.html">Compare</a>
+      <a class="nav-link" href="customization.html">Customization</a>
+      <a class="nav-link" href="color-vault.html">Color Vault</a>
+      <a class="nav-link" href="videos.html">Videos</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="wheels.html">Wheels</a>
+      <a class="nav-link" href="pickup-trucks.html">Pickup Trucks</a>
+      <a class="nav-link" href="custom-beds.html">Custom Beds</a>
+      <a class="nav-link" href="trailers.html">Trailers</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="auth-link" id="authLink" href="login.html">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">Home</a> / Pickup Trucks</div>
+    <h1>Pickup Trucks</h1>
+    <p>What makes a pickup truck — and every truck sold in America, shown by size class, from compact runabouts to heavy-duty diesels and electrics.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="prose">
+    <p class="kicker">The showcase</p>
+    <h2><span class="bar">/</span> What Is a Pickup Truck?</h2>
+    <p>A pickup truck is a light truck with an enclosed cab and an open cargo bed. That bed is what makes it a pickup — it hauls, it tows, and it works. American pickups fall into five size classes, from car-based compacts to heavy-duty diesels and electrics, and the trucks below are all 26 in this site's database, ordered within each class by max towing.</p>
+    <p>Towing and payload figures are the highest factory ratings for recent model years and change with cab, bed, engine, and axle — always confirm the exact configuration with the manufacturer before you tow.</p>
+  </section>
+
+  <div id="classBands"></div>
+
+  <section>
+    <div class="feature">
+      <div>
+        <h3>Want the full searchable database?</h3>
+        <p>Search, filter by size class or brand, sort by towing or payload, and tap any truck for its full details.</p>
+      </div>
+      <a class="btn" href="trucks.html" style="background:var(--accent-grad);min-height:2.8rem">Open the Truck Database</a>
+    </div>
+  </section>
+</main>
+
+<dialog id="imgDialog" aria-label="Truck photo">
+  <button class="x" id="closeImg">Close ✕</button>
+  <img class="big" id="bigImg" src="../images/image-01.jpg" alt="Pickup truck photo" />
+  <p class="cap" id="imgCap"></p>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Pickup Trucks USA</strong>
+        <p>Every pickup truck brand sold in the United States — from compact runabouts to heavy-duty diesels and electric trucks.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <strong>Explore</strong>
+        <a href="trucks.html">Trucks</a>
+        <a href="manufacturers.html">Manufacturers</a>
+        <a href="compare.html">Compare</a>
+        <a href="wheels.html">Wheels</a>
+        <a href="pickup-trucks.html">Pickup Trucks</a>
+        <a href="custom-beds.html">Custom Beds</a>
+        <a href="trailers.html">Trailers</a>
+        <a href="../index.html#guide">Buying guide</a>
+        <a href="../index.html#history">History</a>
+      </nav>
+      <div class="foot-gfp">
+        <strong>Gabe Farrell Productions</strong>
+        <p>Real-world truck builds, lifted diesels, and Super Duty action — follow the channel for the trucks on this page doing what they do best.</p>
+        <a href="https://youtube.com/@gabefarrellproductions" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
+    </div>
+    <p class="foot-legal"><strong>Pickup Trucks USA</strong> — a fan-made guide to every pickup brand and model sold in the United States. Towing and payload figures are maximum factory ratings for recent model years, vary by configuration, and are shown for comparison only — confirm specs with the manufacturer. Truck names and brand marks belong to their respective manufacturers. Nissan Titan ended production after the 2024 model year and is listed for reference.</p>
+  </div>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/pages.js"></script>
+<script src="../js/nav.js"></script>
+<script>ptuInitAuthLink("login.html", "account.html");</script>
+
+<script src="../js/gallery.js"></script>
+<script>
+(function () {
+  // Photo paths in the shared data are root-relative ("images/..."); from
+  // pages/ they need the "../" prefix before rendering.
+  TRUCKS.forEach(function (t) { if (t.img && t.img.indexOf("../") !== 0) t.img = "../" + t.img; });
+  var order = ["Compact", "Midsize", "Full-size", "Heavy Duty", "Electric"];
+  var desc = {
+    "Compact": "Car-based unibody trucks — easy to park, great fuel economy, light towing for bikes, mulch, and small trailers.",
+    "Midsize": "Body-on-frame toughness in a garage-friendly size — the sweet spot for off-roading and weekend towing.",
+    "Full-size": "America's default. The best-selling vehicles in the country, period — up to roughly 13,500 lb of towing with room for the whole crew.",
+    "Heavy Duty": "2500/3500-series trucks with available diesel torque over 1,000 lb-ft. Built for fifth-wheel campers, equipment trailers, and commercial fleets.",
+    "Electric": "Instant torque, frunks instead of engine bays, and power outlets that can run tools — or a house."
+  };
+  document.getElementById("classBands").innerHTML = order.map(function (cls) {
+    var list = TRUCKS.filter(function (t) { return t.cls === cls; }).sort(function (a, b) { return b.tow - a.tow; });
+    var cards = list.map(function (t) {
+      var media = t.img
+        ? '<button class="photo" data-img="' + ptuEsc(t.img) + '" data-cap="' + ptuEsc(t.name) + ' — photo" aria-label="Enlarge photo of ' + ptuEsc(t.name) + '"><img src="' + ptuEsc(t.img) + '" alt="' + ptuEsc(t.alt || t.name) + '" loading="lazy" /></button>'
+        : '<div class="noimg"><span class="ns">' + ptuEsc(t.brand) + ' · ' + ptuEsc(t.cls) + '</span><span class="nm">' + ptuEsc(t.name.replace(t.brand + " ", "")) + '</span></div>';
+      return '<article class="card">' + media + '<div class="body">'
+        + '<div><div class="brandline">' + ptuEsc(t.brand) + '</div><h3>' + ptuEsc(t.name) + '</h3></div>'
+        + '<div class="badges"><span class="badge">' + ptuEsc(t.cls) + '</span><span class="badge' + (t.cls === "Electric" ? ' ev' : '') + '">' + ptuEsc(t.fuel) + '</span>'
+        + (t.note ? '<span class="badge">' + ptuEsc(t.note) + '</span>' : '') + '</div>'
+        + '<div class="specs"><div class="spec"><b>' + ptuFmt(t.tow) + ' lb</b><span>Max towing</span></div>'
+        + '<div class="spec"><b>' + ptuFmt(t.payload) + ' lb</b><span>Max payload</span></div></div>'
+        + '<p class="best">' + ptuEsc(t.best) + '</p></div></article>';
+    }).join("");
+    return '<section class="class-band"><p class="kicker">' + cls + '</p><h2><span class="bar">/</span> ' + cls + ' <span style="color:var(--muted);font-size:1rem">· ' + list.length + ' trucks</span></h2><p>' + desc[cls] + '</p><div class="grid">' + cards + '</div></section>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-img]"), function (el) {
+    el.addEventListener("click", function () { openLightbox(el.getAttribute("data-img"), el.getAttribute("data-cap")); });
+  });
+})();
+</script>
+</body>
+</html>
